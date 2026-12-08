@@ -41,7 +41,8 @@ const lessons = [
         "answer": 2,
         "explanation": "Сэм собирается позвонить своему руководителю."
       }
-    ]
+    ],
+    "duration": 21
   },
   {
     "id": "market-list",
@@ -85,7 +86,8 @@ const lessons = [
         "answer": 0,
         "explanation": "В записи говорится: we have some at home. Речь о яйцах."
       }
-    ]
+    ],
+    "duration": 21
   },
   {
     "id": "library-card",
@@ -129,7 +131,8 @@ const lessons = [
         "answer": 1,
         "explanation": "Книгу нужно вернуть через две недели."
       }
-    ]
+    ],
+    "duration": 22
   },
   {
     "id": "rainy-picnic-story",
@@ -163,7 +166,8 @@ const lessons = [
             "answer": 0,
             "explanation": "Майя попросила дождаться сообщения, прежде чем выходить из дома."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "rainy-picnic-story-2",
@@ -189,7 +193,8 @@ const lessons = [
             "answer": 1,
             "explanation": "Майя решила сдвинуть журнальный столик, чтобы освободить место на полу."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "rainy-picnic-story-3",
@@ -215,7 +220,8 @@ const lessons = [
             "answer": 1,
             "explanation": "Промокла коробка, а сами пирожные остались сухими."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "rainy-picnic-story-4",
@@ -241,7 +247,8 @@ const lessons = [
             "answer": 0,
             "explanation": "Том ждал под крышей у входа в парк."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "rainy-picnic-story-5",
@@ -267,7 +274,8 @@ const lessons = [
             "answer": 0,
             "explanation": "Они угадывали, кто из друзей выбрал песню."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "rainy-picnic-story-6",
@@ -293,9 +301,11 @@ const lessons = [
             "answer": 0,
             "explanation": "Майя создала чат, чтобы в следующий раз приглашение получили все."
           }
-        ]
+        ],
+        "duration": 34
       }
-    ]
+    ],
+    "duration": 189
   },
   {
     "id": "bike-commute-story",
@@ -329,7 +339,8 @@ const lessons = [
             "answer": 0,
             "explanation": "На загруженном мосту машины проезжали слишком близко."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "bike-commute-story-2",
@@ -355,7 +366,8 @@ const lessons = [
             "answer": 0,
             "explanation": "Дорожка в тоннеле была узкой, поэтому Рейчел посоветовала пройти пешком."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "bike-commute-story-3",
@@ -381,7 +393,8 @@ const lessons = [
             "answer": 2,
             "explanation": "На нужной дорожке Лео увидел кафе, которое Рейчел отметила."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "bike-commute-story-4",
@@ -407,7 +420,8 @@ const lessons = [
             "answer": 1,
             "explanation": "На среду обещали сильный дождь, поэтому Лео выбрал автобус."
           }
-        ]
+        ],
+        "duration": 33
       },
       {
         "audio": "bike-commute-story-5",
@@ -433,7 +447,8 @@ const lessons = [
             "answer": 1,
             "explanation": "Девушка показала калитку у кафе, через которую можно срезать путь."
           }
-        ]
+        ],
+        "duration": 33
       },
       {
         "audio": "bike-commute-story-6",
@@ -459,9 +474,11 @@ const lessons = [
             "answer": 2,
             "explanation": "Лео отдал Рейчел обновлённую карту с коротким проходом."
           }
-        ]
+        ],
+        "duration": 32
       }
-    ]
+    ],
+    "duration": 191
   },
   {
     "id": "community-garden-story",
@@ -495,7 +512,8 @@ const lessons = [
             "answer": 1,
             "explanation": "Елене нужна была лопата для растения у себя во дворе."
           }
-        ]
+        ],
+        "duration": 31
       },
       {
         "audio": "community-garden-story-2",
@@ -521,7 +539,8 @@ const lessons = [
             "answer": 0,
             "explanation": "Она собиралась уйти через десять минут, но осталась почти на час."
           }
-        ]
+        ],
+        "duration": 32
       },
       {
         "audio": "community-garden-story-3",
@@ -547,7 +566,8 @@ const lessons = [
             "answer": 0,
             "explanation": "Сэм наполнил две большие бутылки дома и принёс их в сад."
           }
-        ]
+        ],
+        "duration": 33
       },
       {
         "audio": "community-garden-story-4",
@@ -573,7 +593,8 @@ const lessons = [
             "answer": 1,
             "explanation": "Они переставили две ёмкости подальше от стены, чтобы растения получали больше света."
           }
-        ]
+        ],
+        "duration": 33
       },
       {
         "audio": "community-garden-story-5",
@@ -599,7 +620,8 @@ const lessons = [
             "answer": 2,
             "explanation": "Они остались обсудить, что посадить в следующем году."
           }
-        ]
+        ],
+        "duration": 37
       },
       {
         "audio": "community-garden-story-6",
@@ -625,8 +647,449 @@ const lessons = [
             "answer": 1,
             "explanation": "Группа решила продолжать воскресные встречи даже в месяцы, когда мало работы с растениями."
           }
-        ]
+        ],
+        "duration": 35
       }
-    ]
+    ],
+    "duration": 200
+  },
+  {
+    "id": "blue-bag",
+    "level": "A1",
+    "title": "The Blue Bag",
+    "description": "Сообщение подруге",
+    "voice": "bf_emma",
+    "speed": 0.68,
+    "transcript": "Hi, Mia. Are you still at the gym? I left my blue bag by the big window. My bus ticket is in the front pocket. Can you bring the bag to the bus stop? The next bus leaves at five. I'll wait next to the green sign.",
+    "questions": [
+      {
+        "type": "Главная мысль",
+        "text": "What does the speaker need?",
+        "options": [
+          "A lift home",
+          "Her blue bag",
+          "A new ticket"
+        ],
+        "answer": 1,
+        "explanation": "Она просит принести синюю сумку, в которой лежит билет."
+      },
+      {
+        "type": "Деталь",
+        "text": "Where will the speaker wait?",
+        "options": [
+          "By the big window",
+          "At the gym door",
+          "Next to the green sign"
+        ],
+        "answer": 2,
+        "explanation": "Она будет ждать рядом с зелёной табличкой на остановке."
+      }
+    ],
+    "cover": "train",
+    "format": "message",
+    "duration": 18
+  },
+  {
+    "id": "cafe-order",
+    "level": "A1",
+    "title": "At the Café",
+    "description": "Заказ в кафе",
+    "voice": "am_adam",
+    "speed": 0.68,
+    "transcript": "Good morning. I'd like a cheese sandwich and a small tea, please. Is that carrot cake? It looks good, but no cake for me today. I'll sit by the door because my friend will meet me here. Can I pay by card, please?",
+    "questions": [
+      {
+        "type": "Главная мысль",
+        "text": "What is the speaker doing?",
+        "options": [
+          "Ordering food and a drink",
+          "Asking for directions",
+          "Buying something for a party"
+        ],
+        "answer": 0,
+        "explanation": "Посетитель заказывает еду и напиток в кафе."
+      },
+      {
+        "type": "Деталь",
+        "text": "What kind of sandwich does he order?",
+        "options": [
+          "Chicken",
+          "Cheese",
+          "Tomato"
+        ],
+        "answer": 1,
+        "explanation": "Он говорит «a cheese sandwich»."
+      }
+    ],
+    "cover": "market",
+    "format": "situation",
+    "duration": 18
+  },
+  {
+    "id": "music-class",
+    "level": "A1",
+    "title": "After Music Class",
+    "description": "Планы после занятия",
+    "voice": "bf_alice",
+    "speed": 0.68,
+    "transcript": "Hi, I'm Ella. My music class ends at four today. After class, I'll meet my brother outside the school. We're going to walk to the bookshop together. I want a notebook, and he wants a birthday card for our dad. Then we'll go home for dinner.",
+    "questions": [
+      {
+        "type": "Главная мысль",
+        "text": "What is Ella talking about?",
+        "options": [
+          "A new music teacher",
+          "Her plans after class",
+          "Her dad's dinner"
+        ],
+        "answer": 1,
+        "explanation": "Элла рассказывает, что будет делать после урока музыки."
+      },
+      {
+        "type": "Деталь",
+        "text": "What does Ella want to buy?",
+        "options": [
+          "A birthday card",
+          "A book",
+          "A notebook"
+        ],
+        "answer": 2,
+        "explanation": "Ей нужен блокнот. Открытку хочет купить её брат."
+      }
+    ],
+    "cover": "library",
+    "format": "message",
+    "duration": 20
+  },
+  {
+    "id": "quiet-table",
+    "level": "A2",
+    "title": "A Quieter Table",
+    "description": "Где готовить презентацию",
+    "voice": "bf_lily",
+    "speed": 0.84,
+    "transcript": "Lena and I planned to work on our presentation at the café, but a group was playing live music there. We could barely hear each other. First, we bought two coffees to take away. Then we went to the library across the street and found a table upstairs. We finished the slides before the library closed.",
+    "questions": [
+      {
+        "type": "Причина",
+        "text": "Why did they leave the café?",
+        "options": [
+          "It was too loud to work.",
+          "It had already closed.",
+          "Their order took too long."
+        ],
+        "answer": 0,
+        "explanation": "Из-за живой музыки им было трудно слышать друг друга."
+      },
+      {
+        "type": "Последовательность",
+        "text": "What did they do before going to the library?",
+        "options": [
+          "They finished their slides.",
+          "They bought two coffees.",
+          "They called a friend."
+        ],
+        "answer": 1,
+        "explanation": "Сначала они взяли кофе с собой, затем перешли в библиотеку."
+      }
+    ],
+    "cover": "library",
+    "format": "situation",
+    "duration": 18
+  },
+  {
+    "id": "film-change",
+    "level": "A2",
+    "title": "A Change of Screen",
+    "description": "Объявление в кинотеатре",
+    "voice": "am_adam",
+    "speed": 0.84,
+    "transcript": "Hello, everyone. If you have tickets for the six fifteen film, please go to screen three instead of screen one. The projector in screen one has stopped working. The film will now start at six thirty, so you have time to get a drink. You can use your original ticket at the new entrance.",
+    "questions": [
+      {
+        "type": "Главная мысль",
+        "text": "What is the announcement mainly about?",
+        "options": [
+          "Buying cinema tickets online",
+          "A new film coming next week",
+          "A change to where and when a film starts"
+        ],
+        "answer": 2,
+        "explanation": "Объявление меняет и зал, и время начала сеанса."
+      },
+      {
+        "type": "Деталь",
+        "text": "What should people do with their tickets?",
+        "options": [
+          "Use the same tickets at screen three.",
+          "Get new tickets at the desk.",
+          "Leave them at screen one."
+        ],
+        "answer": 0,
+        "explanation": "Оригинальный билет действует у нового входа."
+      }
+    ],
+    "cover": "library",
+    "format": "announcement",
+    "duration": 18
+  },
+  {
+    "id": "borrow-jacket",
+    "level": "A2",
+    "title": "Could I Borrow It?",
+    "description": "Договорённость о куртке",
+    "voice": "bf_emma",
+    "speed": 0.84,
+    "transcript": "Hi, Zoe. Could I borrow your waterproof jacket for the school walk on Friday? I was going to buy one, but the shop didn't have my size. I can pick it up after class on Thursday and bring it back on Saturday morning. If you need it yourself, just message me tonight and I'll ask Liv instead.",
+    "questions": [
+      {
+        "type": "Причина",
+        "text": "Why does the speaker want to borrow a jacket?",
+        "options": [
+          "She left hers on a bus.",
+          "The shop did not have her size.",
+          "She needs a different colour."
+        ],
+        "answer": 1,
+        "explanation": "В магазине не было куртки её размера."
+      },
+      {
+        "type": "Деталь",
+        "text": "When does she plan to return the jacket?",
+        "options": [
+          "Thursday after class",
+          "Friday evening",
+          "Saturday morning"
+        ],
+        "answer": 2,
+        "explanation": "Она обещает вернуть куртку в субботу утром."
+      }
+    ],
+    "cover": "train",
+    "format": "message",
+    "duration": 18
+  },
+  {
+    "id": "swap-shift",
+    "level": "A2",
+    "title": "The Early Shift",
+    "description": "Сообщение о сменах",
+    "voice": "bf_alice",
+    "speed": 0.84,
+    "transcript": "Hey, Alex. Thanks for offering to swap shifts with me this Sunday. I spoke to our manager this morning and she said it was fine. You'll open the shop at nine, and I'll come in at one to close. Please take the spare key from the envelope at the desk on Saturday. The main key is with me.",
+    "questions": [
+      {
+        "type": "Главная мысль",
+        "text": "What is the speaker confirming?",
+        "options": [
+          "A change in the shop's opening hours",
+          "An appointment with the manager",
+          "An exchange of work shifts"
+        ],
+        "answer": 2,
+        "explanation": "Управляющая согласилась, что коллеги поменяются сменами."
+      },
+      {
+        "type": "Деталь",
+        "text": "Where can Alex find the spare key?",
+        "options": [
+          "In an envelope at the desk",
+          "At the main entrance",
+          "In the speaker's bag"
+        ],
+        "answer": 0,
+        "explanation": "Запасной ключ лежит в конверте на стойке."
+      }
+    ],
+    "cover": "market",
+    "format": "message",
+    "duration": 17
+  },
+  {
+    "id": "repair-cafe-visit",
+    "level": "B1",
+    "title": "A Visit to the Repair Café",
+    "description": "Как починка лампы превратилась в совместное дело",
+    "voice": "bf_lily",
+    "speed": 0.92,
+    "parts": [
+      {
+        "audio": "repair-cafe-visit-1",
+        "transcript": "Nora and her friend Imani signed up for a repair café at their local library. People could bring broken things and learn how to fix them with volunteers. Nora brought a lamp that had belonged to her grandmother. It hadn't worked for months. She had almost thrown it away twice, but she liked the warm light it used to give. Imani had no object to repair. She came because she wanted to learn.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "Why does Nora bring the lamp?",
+            "options": [
+              "She wants to sell it at the library.",
+              "She wants to make it work again.",
+              "She wants to give it to Imani."
+            ],
+            "answer": 1,
+            "explanation": "Нора приносит неработающую лампу, которую хочет починить."
+          },
+          {
+            "type": "Деталь",
+            "text": "Why does Imani come along?",
+            "options": [
+              "She wants to learn about repair.",
+              "She has a broken lamp too.",
+              "She works at the library."
+            ],
+            "answer": 0,
+            "explanation": "У Имани нет сломанной вещи, но ей хочется научиться ремонтировать."
+          }
+        ],
+        "duration": 31
+      },
+      {
+        "audio": "repair-cafe-visit-2",
+        "transcript": "When they arrived, the main room was full. A volunteer named Jo explained that each visitor could spend twenty minutes at a table. Nora expected someone to take the lamp away and return it fixed. Instead, Jo asked her to sit down and describe what had happened. Nora remembered that the lamp sometimes turned on if she moved the cable. Jo wrote that down before asking what Nora had already tried.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What did Nora expect the volunteer to do?",
+            "options": [
+              "Lend her a new lamp",
+              "Teach a group class first",
+              "Take the lamp away and fix it"
+            ],
+            "answer": 2,
+            "explanation": "Нора ожидала, что лампу заберут и вернут уже починенной."
+          },
+          {
+            "type": "Деталь",
+            "text": "What clue did Nora give Jo?",
+            "options": [
+              "Moving the cable sometimes helped.",
+              "The lamp made a loud noise.",
+              "The light had always been too bright."
+            ],
+            "answer": 0,
+            "explanation": "Иногда лампа загоралась, если пошевелить провод."
+          }
+        ],
+        "duration": 31
+      },
+      {
+        "audio": "repair-cafe-visit-3",
+        "transcript": "Jo checked the lamp while Nora and Imani watched. She found that a small part near the plug was worn out. The café had a box of spare parts, but it didn't contain the right one. There was a hardware shop a few streets away. Nora offered to go immediately. Jo suggested checking the shop's stock first. Imani called from her phone and found out it had just one part left.",
+        "questions": [
+          {
+            "type": "Причина",
+            "text": "Why couldn't they finish the repair yet?",
+            "options": [
+              "The room was about to close.",
+              "The right spare part was missing.",
+              "Nora had lost the lamp's plug."
+            ],
+            "answer": 1,
+            "explanation": "В коробке не оказалось подходящей запчасти."
+          },
+          {
+            "type": "Последовательность",
+            "text": "What did Imani do before they went to the shop?",
+            "options": [
+              "She asked the shop if it had the part.",
+              "She checked another lamp.",
+              "She booked another repair session."
+            ],
+            "answer": 0,
+            "explanation": "Имани позвонила в магазин, чтобы узнать, есть ли нужная деталь."
+          }
+        ],
+        "duration": 31
+      },
+      {
+        "audio": "repair-cafe-visit-4",
+        "transcript": "Imani asked the shop to put the part aside until four. It was already half past three. Nora looked outside and saw that it had started to rain heavily. An older visitor named Dan overheard them. He was about to collect his bike from the shop next door and offered to pick up the part on his way. Nora gave him the money and stayed with Jo while Imani found them some seats.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What did Imani ask the shop to do?",
+            "options": [
+              "Stay open after four",
+              "Reserve the part until four",
+              "Send the part to the library"
+            ],
+            "answer": 1,
+            "explanation": "Она попросила отложить деталь до четырёх часов."
+          },
+          {
+            "type": "Причина",
+            "text": "Why was Dan going in the same direction?",
+            "options": [
+              "He was going home from work.",
+              "He wanted to buy a lamp.",
+              "He needed to collect his bike nearby."
+            ],
+            "answer": 2,
+            "explanation": "Его велосипед находился в соседнем магазине."
+          }
+        ],
+        "duration": 31
+      },
+      {
+        "audio": "repair-cafe-visit-5",
+        "transcript": "Dan came back just before four with the part in a paper bag. Jo finished the repair and asked Nora to test the lamp. The warm light filled the corner of the table. Nora was pleased, but she was also surprised that the most helpful thing she had done was to describe what she had noticed. Imani, meanwhile, had helped another visitor find instructions for a broken radio on the library computer.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What surprised Nora about her own contribution?",
+            "options": [
+              "Describing the problem had been useful.",
+              "She could finish the repair alone.",
+              "She had remembered the price of the lamp."
+            ],
+            "answer": 0,
+            "explanation": "Нора удивилась, что её наблюдения помогли найти причину."
+          },
+          {
+            "type": "Деталь",
+            "text": "How did Imani help another visitor?",
+            "options": [
+              "She lent them a radio.",
+              "She found instructions on a computer.",
+              "She took their radio to the shop."
+            ],
+            "answer": 1,
+            "explanation": "Имани нашла инструкции на библиотечном компьютере."
+          }
+        ],
+        "duration": 31
+      },
+      {
+        "audio": "repair-cafe-visit-6",
+        "transcript": "On the way out, Nora saw a notice asking for volunteers for the following month. She couldn't repair lamps herself, but the café also needed people to welcome visitors and write down what they brought in. She put her name down for that job. Imani signed up too, to help people look for instructions. Nora went home with a working lamp and a new idea of what helping at a repair café could mean.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "What does Nora understand by the end?",
+            "options": [
+              "People should replace old lamps.",
+              "The library needs to buy more tools.",
+              "There are useful jobs even for people who can't repair things."
+            ],
+            "answer": 2,
+            "explanation": "Нора видит, что помогать можно и без навыка ремонта."
+          },
+          {
+            "type": "Деталь",
+            "text": "Which role does Nora volunteer for?",
+            "options": [
+              "Welcoming visitors and noting what they bring",
+              "Teaching people to fix lamps",
+              "Buying spare parts for the café"
+            ],
+            "answer": 0,
+            "explanation": "Она записывается встречать посетителей и отмечать, что они принесли."
+          }
+        ],
+        "duration": 31
+      }
+    ],
+    "cover": "library",
+    "format": "story",
+    "duration": 186
   }
 ];

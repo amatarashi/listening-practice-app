@@ -3,11 +3,12 @@ const levels = {
   A2: { label: 'Базовый', description: 'Причины и детали в знакомых ситуациях' },
   B1: { label: 'Средний', description: 'Истории с продолжением' },
 };
-const catalog = {
-  A1: ['morning-train', 'library-card'],
-  A2: ['market-list'],
-  B1: ['rainy-picnic-story', 'bike-commute-story', 'community-garden-story'],
-};
+const catalog = Object.fromEntries(Object.keys(levels).map(level => [
+  level,
+  lessons.filter(entry => entry.level === level ||
+    (entry.level === 'A1–A2' && level === (entry.id === 'market-list' ? 'A2' : 'A1'))).map(entry => entry.id),
+]));
+let selectedFormat = '';
 
 const screen = document.querySelector('#screen');
 const back = document.querySelector('#back');
@@ -118,7 +119,8 @@ function overviewMarkup() {
     <h1 class="lesson-title" lang="en">${escapeHtml(lesson.title)}</h1>
     <p class="overview-sub">${escapeHtml(lesson.description)}</p>
     <img class="overview-cover" src="assets/ralina-library.webp" alt="">
-    <p class="overview-intro">${count ? 'Слушай историю по частям. После каждого фрагмента ответь на вопросы.' : 'Прослушай запись и ответь на вопросы по её содержанию.'}</p>
+    <p class="overview-intro"><strong class="lesson-duration">${formatLabels[formatOf(lesson)]} · ${time(lesson.duration)}</strong>
+      ${count ? 'Слушай историю по частям. После каждого фрагмента ответь на вопросы.' : 'Прослушай запись и ответь на вопросы по её содержанию.'}</p>
     <div class="overview-links">
       <button type="button" data-action="practice">${icon('headphones')}<span><strong>Аудиозапись</strong><small>Воспроизвести или переслушать</small></span>${icon('chevron')}</button>
       <button type="button" data-action="open-questions">${icon('edit')}<span><strong>Вопросы к записи</strong><small>Ответы можно менять до проверки</small></span>${icon('chevron')}</button>
@@ -169,7 +171,7 @@ function cover(entry) {
     'bike-commute-story': 'ralina-bike.webp',
     'community-garden-story': 'ralina-garden.webp',
   };
-  return `<img class="cover" src="assets/${sources[entry.id]}" alt="">`;
+  return `<img class="cover" src="assets/${entry.cover ? `ralina-${entry.cover}.webp` : sources[entry.id]}" alt="">`;
 }
 
 function row(title, description, attrs, badge) {
@@ -227,12 +229,110 @@ function syncPlayer() {
   error.hidden = !playingError;
 }
 
+
+const formatLabels = { message: 'Сообщение', announcement: 'Объявление', situation: 'Бытовая ситуация', story: 'История по частям' };
+
+const phraseCards = [
+  ['take away', 'с собой', 'We bought two coffees to take away.', 'quiet-table'],
+  ['swap shifts', 'поменяться сменами', 'Thanks for offering to swap shifts with me.', 'swap-shift'],
+  ['put aside', 'отложить, придержать', 'Imani asked the shop to put the part aside until four.', 'repair-cafe-visit'],
+  ['sign up', 'записаться', 'They signed up for a repair café at their local library.', 'repair-cafe-visit'],
+];
+
+function moduleLink(title, detail, action, shape, variant = '') {
+  return `<button class="module-link ${variant}" type="button" data-action="${action}">
+    <span class="module-icon">${icon(shape)}</span>
+    <span><strong>${title}</strong><small>${detail}</small></span>${icon('chevron')}
+  </button>`;
+}
+
+function lessonLink(id) {
+  const entry = lessons.find(item => item.id === id);
+  return `<button class="text-link" type="button" data-lesson="${id}">
+    <span lang="en">${escapeHtml(entry.title)}</span>${icon('arrow')}
+  </button>`;
+}
+
+function materialsMarkup() {
+  const examples = phraseCards.map(([phrase, translation, example, id]) => `<details class="word-card">
+    <summary lang="en">${escapeHtml(phrase)}</summary>
+    <p>${escapeHtml(translation)}</p><p lang="en">${escapeHtml(example)}</p>${lessonLink(id)}
+  </details>`).join('');
+  return `<h1>Материалы</h1>
+    <div class="editorial-stack">
+      <article class="editorial-card editorial-cover editorial-dark">
+        <p class="editorial-rubric">Новые уроки · B1</p>
+        <h2 lang="en">A Visit to the Repair Café</h2>
+        <p>Шесть частей о том, как волонтёры помогли починить старую лампу.</p>
+        ${lessonLink('repair-cafe-visit')}
+      </article>
+      <article class="editorial-card">
+        <p class="editorial-rubric">Короткий гид</p><h2>Как слушать в два прохода</h2>
+        <ol><li>Сначала определи, кто говорит и о чём.</li>
+          <li>Включи запись ещё раз и проверь детали, которые нужны для ответа.</li>
+          <li>Сверь ответы и прочитай транскрипт. Переслушай фразу, которую было трудно разобрать.</li></ol>
+        ${lessonLink('blue-bag')}
+      </article>
+      <article class="editorial-card">
+        <p class="editorial-rubric">Лексика · A2–B1</p><h2>Фразы из записей</h2>
+        <p>Нажми на фразу, чтобы увидеть перевод и пример из урока.</p>
+        <div class="word-grid">${examples}</div>
+      </article>
+      <article class="editorial-card editorial-digest">
+        <p class="editorial-rubric">Подборка</p><h2>Три урока для практики</h2>
+        <div class="digest-items">
+          <div><small>A1 · Заказ</small>${lessonLink('cafe-order')}</div>
+          <div><small>A2 · Объявление</small>${lessonLink('film-change')}</div>
+          <div><small>B1 · История</small>${lessonLink('repair-cafe-visit')}</div>
+        </div>
+      </article>
+      <article class="editorial-card editorial-dark">
+        <p class="editorial-rubric">Практика вслух</p><h2>Перескажи одну часть</h2>
+        <p>Ответь вслух в двух фразах.</p>
+        <p lang="en">What happened? What did the speaker do next?</p>
+        ${lessonLink('rainy-picnic-story')}
+      </article>
+    </div>`;
+}
+
+function levelCards() {
+  return Object.entries(levels).map(([id, info]) =>
+    row(id, info.description, `data-level="${id}"`, id),
+  ).join('');
+}
+
+function formatOf(entry) {
+  return entry.parts ? 'story' : entry.format ?? 'situation';
+}
+
+function countLabel(count) {
+  return count === 1 ? 'тренировка' : count >= 2 && count <= 4 ? 'тренировки' : 'тренировок';
+}
+
+function formatMarkup() {
+  const format = selectedFormat;
+  const groups = format ? [[format, formatLabels[format]]] : Object.entries(formatLabels);
+  return `<h1>Форматы</h1><p class="lead">Выбери тип записи</p>
+    <div class="format-switch" aria-label="Тип записи">
+      <button type="button" data-format="" aria-pressed="${!format}">Все</button>
+      ${Object.entries(formatLabels).map(([id, label]) => `<button type="button" data-format="${id}" aria-pressed="${format === id}">${label}</button>`).join('')}
+    </div>
+    ${groups.map(([id, label]) => {
+      const entries = lessons.filter(entry => formatOf(entry) === id);
+      return `<section class="format-group"><h2 class="section-head">${label}</h2><div class="stack">
+        ${entries.map(entry => `<button class="row" type="button" data-lesson="${entry.id}">
+          <span class="thumb">${cover(entry)}</span><span class="row-label"><strong lang="en">${escapeHtml(entry.title)}</strong>
+          <small>${levelOf(entry.id)} · ${entry.parts ? entry.parts.length + ' частей' : escapeHtml(entry.description)}</small></span>${icon('chevron')}</button>`).join('')}
+      </div></section>`;
+    }).join('')}`;
+}
+
 function homeMarkup() {
   const resume = resumeStory();
   const story = lessons.find(entry => entry.id === resume?.id);
   const isComplete = entry => Object.hasOwn(progress.best, entry.id);
   const featured = story ?? lessons.find(entry => !isComplete(entry)) ?? lessons[0];
-  const featuredLevel = Object.keys(catalog).find(id => catalog[id].includes(featured.id));
+  const featuredLevel = levelOf(featured.id);
   const complete = lessons.filter(isComplete).length;
   const percent = Math.round(100 * complete / lessons.length);
   const detail = story
@@ -254,9 +354,10 @@ function homeMarkup() {
     </button>
     <button class="row daily-row" type="button" data-action="daily"><span class="row-label"><strong>Задание дня</strong><small lang="en">${escapeHtml(lessons.find(entry => entry.id === dailyId()).title)}</small></span>${icon('chevron')}</button>
     <h2 class="section-head">Выбери уровень</h2>
-    <div class="stack level-list">${Object.entries(levels).map(([id, info]) =>
-      row(id, info.description, `data-level="${id}"`, id),
-    ).join('')}</div>`;
+    <div class="stack level-list">${levelCards()}</div>
+    <h2 class="section-head">Модули</h2>
+    <div class="module-grid">${moduleLink('Форматы', 'Сообщения, ситуации и истории', 'formats', 'headphones')}
+      ${moduleLink('Материалы', 'Гиды, фразы и подборки', 'materials', 'book', 'module-wine')}</div>`;
 }
 
 function catalogMarkup() {
@@ -268,9 +369,9 @@ function catalogMarkup() {
       ? `Продолжить с части ${resume.index + 1} из ${entry.parts.length}`
       : entry.parts ? `${entry.description} · ${entry.parts.length} частей` : entry.description;
     return `<span class="row-label"><strong lang="en">${escapeHtml(entry.title)}</strong>
-      <small>${escapeHtml(description)}</small></span><span class="arrow" aria-hidden="true">›</span>`;
+      <small>${escapeHtml(description)} · ${formatLabels[formatOf(entry)]}</small></span><span class="arrow" aria-hidden="true">›</span>`;
   };
-  return `<p class="kicker">${level} · ${entries.length} ${entries.length === 1 ? 'тренировка' : 'тренировки'}</p>
+  return `<p class="kicker">${level} · ${entries.length} ${countLabel(entries.length)}</p>
     <h1>${levels[level].label}</h1><p class="lead">${levels[level].description}</p>
     <button class="catalog-feature" type="button" data-lesson="${first.id}">
       ${cover(first)}<span class="row">${entryText(first)}</span>
@@ -289,11 +390,11 @@ function partHeading() {
 }
 
 function questionsMarkup() {
-  const items = currentPart().questions.map((question, index) => `<fieldset class="question" lang="en">
-    <legend>${index + 1}. ${escapeHtml(question.text)}</legend>
+  const items = currentPart().questions.map((question, index) => `<fieldset class="question">
+    <legend><span class="question-type">${escapeHtml(question.type ?? 'Понимание')}</span><span lang="en">${index + 1}. ${escapeHtml(question.text)}</span></legend>
     ${question.options.map((option, value) => `<label class="choice">
       <input type="radio" name="q${index}" value="${value}" ${picks[index] === value ? 'checked' : ''}>
-      <span>${escapeHtml(option)}</span></label>`).join('')}
+      <span lang="en">${escapeHtml(option)}</span></label>`).join('')}
   </fieldset>`).join('');
   return `<h2 class="question-title" tabindex="-1">Вопросы к записи</h2><p class="lead">Ответы можно менять до проверки.</p>
     <form id="answers"><div class="stack">${items}</div><div class="actions answer-actions">
@@ -323,7 +424,7 @@ function render(focus = true) {
   if (page === 'home') telegram?.BackButton?.hide();
   else telegram?.BackButton?.show();
   document.querySelector('.shell').dataset.page = page;
-  const active = { home: 'home', levels: 'levels', search: 'levels', catalog: 'levels', overview: 'levels', questions: 'practice', review: 'practice', done: 'practice', progress: 'progress' }[page];
+  const active = { home: 'home', levels: 'levels', search: 'levels', catalog: 'levels', overview: 'levels', materials: 'levels', formats: 'levels', questions: 'practice', review: 'practice', done: 'practice', progress: 'progress' }[page];
   for (const tab of document.querySelectorAll('.bottom-nav button')) {
     if (tab.dataset.nav === active) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
@@ -332,11 +433,15 @@ function render(focus = true) {
     case 'home': screen.innerHTML = homeMarkup(); break;
     case 'catalog': screen.innerHTML = catalogMarkup(); break;
     case 'overview': screen.innerHTML = overviewMarkup(); break;
+    case 'formats': screen.innerHTML = formatMarkup(); break;
+    case 'materials': screen.innerHTML = materialsMarkup(); break;
     case 'search':
       screen.innerHTML = '<h1>Уроки</h1><label class="search-field">' + icon('search') + '<input id="lesson-search" type="search" placeholder="Название или уровень" aria-label="Поиск уроков"></label><div class="stack" id="search-results">' + matchingLessons() + '</div>';
       break;
     case 'levels':
-      screen.innerHTML = '<h1>Уровни</h1><div class="stack level-picker">' + Object.entries(levels).map(([id, info]) => row(id, info.description, 'data-level="' + id + '"', id)).join('') + '</div>';
+      screen.innerHTML = '<h1>Уроки</h1><div class="stack level-picker">' + levelCards() + '</div><h2 class="section-head">Модули</h2><div class="module-grid">' +
+        moduleLink('Форматы', 'Выбрать тип записи', 'formats', 'headphones') +
+        moduleLink('Материалы', 'Лексика и учебные подборки', 'materials', 'book', 'module-wine') + '</div>';
       break;
     case 'progress': screen.innerHTML = progressMarkup(); break;
     case 'questions':
@@ -401,7 +506,7 @@ function openLesson(id, daily = false, target = 'overview') {
 }
 
 back.addEventListener('click', () => {
-  const previous = { levels: 'home', search: 'levels', progress: 'home', catalog: 'levels', overview: 'catalog', questions: 'overview', review: 'catalog', done: 'catalog' };
+  const previous = { levels: 'home', search: 'levels', progress: 'home', materials: 'levels', formats: 'levels', catalog: 'levels', overview: 'catalog', questions: 'overview', review: 'catalog', done: 'catalog' };
   if (previous[page]) go(previous[page]);
 });
 document.querySelector('#home').addEventListener('click', () => go('home'));
@@ -409,6 +514,12 @@ document.querySelector('#home').addEventListener('click', () => go('home'));
 screen.addEventListener('click', async event => {
   const control = event.target.closest('button');
   if (!control) return;
+  if (Object.hasOwn(control.dataset, 'format')) {
+    selectedFormat = control.dataset.format;
+    render(false);
+    screen.querySelector('.format-switch button[aria-pressed="true"]').focus({ preventScroll: true });
+    return;
+  }
   if (control.dataset.level) {
     level = control.dataset.level;
     progress = loadProgress(progress);
@@ -436,6 +547,8 @@ screen.addEventListener('click', async event => {
       }
       break;
     case 'catalog': go('catalog'); break;
+    case 'materials': go('materials'); break;
+    case 'formats': go('formats'); break;
     case 'practice': startPractice(); break;
     case 'open-questions':
       startPractice();

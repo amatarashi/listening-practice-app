@@ -176,3 +176,22 @@ main { padding-top: 15px; }
 .lesson-duration { white-space:nowrap; }
 
 .overview-intro .lesson-duration { display:block; margin-bottom:4px; color:var(--ae-role-heading); font-size:12px; }
+.shell[data-page="intro"] { padding:0; background:#201416; }
+[data-page="intro"] .top, [data-page="intro"] .bottom-nav { display:none; }
+[data-page="intro"] main { padding:0; }
+.entry-cover {
+  min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
+  justify-content:space-between; gap:30px; color:#f8eddf;
+  padding:calc(clamp(33px,10svh,79px) + env(safe-area-inset-top)) clamp(24px,8vw,48px) calc(clamp(32px,8svh,74px) + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#1d131588 0%,#1d131523 33%,#1b111451 52%,#160d10dc 100%), url(assets/ralina-entry.webp) center 52% / cover no-repeat, #2e1a1e;
+}
+.entry-brand { text-align:center; }
+.entry-brand strong { display:block; font:600 clamp(43px,12vw,66px)/.92 var(--ae-font-display); }
+.entry-brand span { display:block; margin-top:9px; font-size:11px; font-weight:550; letter-spacing:.25em; text-transform:uppercase; }
+.entry-title { color:inherit; font:600 clamp(47px,12vw,76px)/.9 var(--ae-font-display); letter-spacing:-.03em; overflow-wrap:normal; text-shadow:0 2px 14px #180e11a6; }
+.entry-title em { display:block; margin-top:6px; font-weight:600; }
+.entry-copy p { max-width:295px; margin:21px 0 29px; color:inherit; font:500 15px/1.53 var(--ae-font-editorial); text-shadow:0 1px 5px #15090a; }
+.entry-start { display:flex; align-items:center; justify-content:center; gap:11px; width:100%; min-height:52px; border:0; border-radius:var(--ae-radius-pill); background:#f4e3cd; color:#281618; font-weight:700; font-size:15px; }
+.entry-start svg { width:20px; height:20px; }
+.entry-start:focus-visible { outline-color:#fcf8f2; }
+@media (max-height:520px) { .entry-cover { gap:16px; padding-block:25px; } .entry-copy p { margin:13px 0 17px; } }

@@ -17,7 +17,7 @@ audio.preload = 'metadata';
 
 const storageKey = 'english-listening-progress-v1';
 let progress = loadProgress();
-let page = 'home';
+let page = progress.introSeen ? 'home' : 'intro';
 let level;
 let lesson;
 let partIndex = 0;
@@ -327,6 +327,17 @@ function formatMarkup() {
     }).join('')}`;
 }
 
+function introMarkup() {
+  return `<section class="entry-cover">
+    <div class="entry-brand"><strong>Ralina</strong><span>English</span></div>
+    <div class="entry-copy">
+      <h1 class="entry-title" lang="en">English<br>Listening <em>with Ralina</em></h1>
+      <p>Короткие записи и истории на английском. Слушай, отвечай на вопросы и отслеживай прогресс на уровнях A1, A2 и B1.</p>
+      <button class="entry-start" type="button" data-action="begin">Начать тренировку ${icon('arrow')}</button>
+    </div>
+  </section>`;
+}
+
 function homeMarkup() {
   const resume = resumeStory();
   const story = lessons.find(entry => entry.id === resume?.id);
@@ -420,8 +431,9 @@ function reviewMarkup() {
 }
 
 function render(focus = true) {
-  back.hidden = page === 'home';
-  if (page === 'home') telegram?.BackButton?.hide();
+  const atEntry = page === 'intro' || page === 'home';
+  back.hidden = atEntry;
+  if (atEntry) telegram?.BackButton?.hide();
   else telegram?.BackButton?.show();
   document.querySelector('.shell').dataset.page = page;
   const active = { home: 'home', levels: 'levels', search: 'levels', catalog: 'levels', overview: 'levels', materials: 'levels', formats: 'levels', questions: 'practice', review: 'practice', done: 'practice', progress: 'progress' }[page];
@@ -430,6 +442,7 @@ function render(focus = true) {
     else tab.removeAttribute('aria-current');
   }
   switch (page) {
+    case 'intro': screen.innerHTML = introMarkup(); break;
     case 'home': screen.innerHTML = homeMarkup(); break;
     case 'catalog': screen.innerHTML = catalogMarkup(); break;
     case 'overview': screen.innerHTML = overviewMarkup(); break;
@@ -546,6 +559,12 @@ screen.addEventListener('click', async event => {
         audio.pause();
       }
       break;
+    case 'begin':
+      progress = loadProgress(progress);
+      progress.introSeen = true;
+      save();
+      go('home');
+      break;
     case 'catalog': go('catalog'); break;
     case 'materials': go('materials'); break;
     case 'formats': go('formats'); break;
@@ -648,7 +667,7 @@ function connectTelegram() {
   if (!webApp || telegram) return;
   telegram = webApp;
   telegram.BackButton?.onClick(() => back.click());
-  if (page !== 'home') telegram.BackButton?.show();
+  if (page !== 'home' && page !== 'intro') telegram.BackButton?.show();
   telegram.ready();
   telegram.expand();
 }

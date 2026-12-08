@@ -1,520 +1,549 @@
-import { lessons as content } from "./lessons.js?v=4";
+const levels = {
+  A1: { label: 'Начальный', description: 'Короткие бытовые ситуации' },
+  A2: { label: 'Базовый', description: 'Причины и детали в знакомых ситуациях' },
+  B1: { label: 'Средний', description: 'Истории с продолжением' },
+};
+const catalog = {
+  A1: ['morning-train', 'library-card'],
+  A2: ['market-list'],
+  B1: ['rainy-picnic-story', 'bike-commute-story', 'community-garden-story'],
+};
 
-const lessons = content.map(lesson => {
-  const parts = lesson.parts ?? [{ audio: lesson.id, transcript: lesson.transcript, questions: lesson.questions }];
-  return {
-    ...lesson,
-    parts,
-    questionCount: parts.reduce((total, part) => total + part.questions.length, 0),
-  };
-});
+const screen = document.querySelector('#screen');
+const back = document.querySelector('#back');
+const audio = new Audio();
+audio.preload = 'metadata';
 
-const levels = [
-  { id: "A1–A2", detail: "Простые ситуации" },
-  { id: "B1", detail: "Истории по частям" },
-];
-const wave = [9, 15, 22, 33, 26, 13, 20, 31, 39, 29, 17, 24, 35, 24, 18, 11, 21, 34, 41, 23, 18, 30, 38, 27, 11, 21, 33, 22, 16, 9, 17, 26, 35, 21, 14, 24, 31, 19, 11, 8];
-const storageKey = "english-listening-progress-v1";
-const screen = document.querySelector("#screen");
-const audio = document.querySelector("#recording");
-let telegram;
+const storageKey = 'english-listening-progress-v1';
 let progress = loadProgress();
-let level = levels.some(item => item.id === progress.level) ? progress.level : levels[0].id;
-let view = "home";
-let round = null;
+let page = 'home';
+let level;
+let lesson;
+let partIndex = 0;
+let picks = {};
+let playingError = '';
+let score = 0;
+let roundChecked = false;
+let roundScores = [];
+let dailyDate = null;
+let telegram;
 
-function loadProgress() {
+function loadProgress(fallback = { best: {}, days: [], daily: {}, stories: {}, level: '' }) {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && saved.best && Array.isArray(saved.days) && saved.daily) return saved;
-  } catch (error) {
-    console.warn("Progress storage unavailable", error);
+    if (saved?.best && Array.isArray(saved.days) && saved.daily) {
+      return { stories: {}, ...saved };
+    }
+  } catch {
+    // Stay playable if the WebView does not expose storage.
   }
-  return { best: {}, days: [], daily: {}, level: "" };
+  return fallback;
 }
 
-function storeProgress() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(progress));
-  } catch (error) {
-    console.warn("Progress storage unavailable", error);
-  }
+function savedStory(entry) {
+  const saved = progress.stories?.[entry.id];
+  const scores = saved?.scores;
+  if (!entry.parts || !Array.isArray(scores) || scores.length >= entry.parts.length ||
+      scores.some((value, index) => !Number.isInteger(value) || value < 0 || value > entry.parts[index].questions.length)) return null;
+  return saved;
 }
 
-function dateKey(offset = 0) {
+function resumeStory() {
+  const started = lessons.filter(entry => savedStory(entry));
+  const entry = started.find(item => item.id === progress.activeStory) ?? started[0];
+  return entry ? { id: entry.id, index: savedStory(entry).scores.length } : null;
+}
+
+function todayKey(offset = 0) {
   const date = new Date();
   return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000) + offset;
 }
 
-function currentStreak() {
-  const practiced = new Set(progress.days);
-  let day = dateKey();
-  if (!practiced.has(day)) day -= 1;
+function practiceStreak() {
+  const days = new Set(progress.days);
+  let day = todayKey(days.has(todayKey()) ? 0 : -1);
   let streak = 0;
-  while (practiced.has(day)) {
-    streak += 1;
+  while (days.has(day)) {
     day -= 1;
+    streak += 1;
   }
   return streak;
 }
 
-function score() {
-  // Keep XP from earlier versions, including exercises that have left the catalog.
-  return Object.values(progress.best).reduce((total, best) => {
-    return Number.isSafeInteger(best) && best > 0 ? total + 10 * best : total;
-  }, 0);
+function dailyId() {
+  const group = level && catalog[level] ? catalog[level] :
+    progress.level === 'A1–A2' ? lessons.filter(entry => !entry.parts).map(entry => entry.id) :
+    catalog[progress.level] ?? catalog.A1;
+  return group[todayKey() % group.length];
 }
 
-function levelLessons() {
-  return lessons.filter(lesson => lesson.level === level);
+const iconPaths = {
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  home: '<path d="m3 11 9-8 9 8M5.5 10v10h13V10M10 20v-6h4v6"/>',
+  book: '<path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15"/>',
+  headphones: '<path d="M3 15v-3a9 9 0 0 1 18 0v3M5 12H3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2Zm14 0h2v7h-2a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z"/>',
+  layers: '<path d="m2 8 10-5 10 5-10 5-10-5Zm0 4 10 5 10-5M2 16l10 5 10-5"/>',
+  edit: '<path d="m4 15 11-11 5 5L9 20l-5 1v-6Zm9-9 5 5"/>',
+  arrow: '<path d="M3 12h17m-6-6 6 6-6 6"/>',
+  chevron: '<path d="m9 5 7 7-7 7"/>',
+};
+function icon(name) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
 }
 
-function dailyLesson() {
-  const options = levelLessons();
-  return options[dateKey() % options.length];
+function levelOf(id) {
+  return Object.keys(catalog).find(key => catalog[key].includes(id));
 }
 
-function selectLevel(next) {
-  level = next;
-  progress.level = next;
-  storeProgress();
+function matchingLessons(query = '') {
+  const keyword = query.trim().toLowerCase();
+  return lessons.filter(entry => `${entry.title} ${entry.description} ${levelOf(entry.id)}`.toLowerCase().includes(keyword)).map(entry =>
+    `<button class="row" type="button" data-lesson="${entry.id}"><span class="row-label">
+      <strong lang="en">${escapeHtml(entry.title)}</strong><small>${levelOf(entry.id)} · ${escapeHtml(entry.description)}</small>
+    </span>${icon('chevron')}</button>`
+  ).join('') || '<p>По этому запросу уроков нет.</p>';
 }
 
-function navigate(next) {
-  audio.pause();
-  round = null;
-  view = next;
-  render(true);
+function overviewMarkup() {
+  const count = lesson.parts?.length;
+  const total = count || currentPart().questions.length;
+  const index = count ? partIndex : Object.hasOwn(progress.best, lesson.id) ? total : 0;
+  const meta = count ? `Часть ${partIndex + 1} из ${count}` : `${total} вопроса`;
+  return `<section class="lesson-overview">
+    <div class="overview-meta"><span>Аудирование · ${level}</span><span>${meta}</span></div>
+    <div class="overview-steps" aria-hidden="true">${Array.from({ length: total }, (_, n) =>
+      `<span class="${n < index ? 'covered' : ''}"></span>`
+    ).join('')}</div>
+    <h1 class="lesson-title" lang="en">${escapeHtml(lesson.title)}</h1>
+    <p class="overview-sub">${escapeHtml(lesson.description)}</p>
+    <img class="overview-cover" src="assets/ralina-library.webp" alt="">
+    <p class="overview-intro">${count ? 'Слушай историю по частям. После каждого фрагмента ответь на вопросы.' : 'Прослушай запись и ответь на вопросы по её содержанию.'}</p>
+    <div class="overview-links">
+      <button type="button" data-action="practice">${icon('headphones')}<span><strong>Аудиозапись</strong><small>Воспроизвести или переслушать</small></span>${icon('chevron')}</button>
+      <button type="button" data-action="open-questions">${icon('edit')}<span><strong>Вопросы к записи</strong><small>Ответы можно менять до проверки</small></span>${icon('chevron')}</button>
+      <div>${icon('book')}<span><strong>Разбор и транскрипт</strong><small>Откроются после проверки</small></span></div>
+    </div>
+    <button class="primary overview-cta" type="button" data-action="practice">Практика ${icon('arrow')}</button>
+  </section>`;
 }
 
-function savedStory(lesson) {
-  if (lesson.parts.length < 2) return null;
-  const saved = progress.stories?.[lesson.id];
-  const scores = saved?.scores;
-  if (!Array.isArray(scores) || !scores.length || scores.length > lesson.parts.length ||
-      scores.some((score, index) => !Number.isInteger(score) || score < 0 || score > lesson.parts[index].questions.length)) {
-    return null;
+function progressMarkup() {
+  const groups = Object.entries(catalog).map(([id, entries]) => {
+    const complete = entries.filter(key => Object.hasOwn(progress.best, key)).length;
+    return row(id, `Пройдено ${complete} из ${entries.length} уроков`, `data-level="${id}"`, id);
+  }).join('');
+  const xp = Object.values(progress.best).reduce((total, value) => total + (Number.isSafeInteger(value) && value > 0 ? value * 10 : 0), 0);
+  return `<h1>Прогресс</h1><p class="lead">Набрано ${xp} XP · Дней подряд: ${practiceStreak()}</p><div class="stack">${groups}</div>`;
+}
+
+function startPractice() {
+  if (lesson) {
+    go(roundChecked ? 'review' : 'questions');
+  } else {
+    const id = resumeStory()?.id ?? dailyId();
+    openLesson(id, false, 'questions');
   }
-  return saved;
 }
 
-function saveStory() {
-  const { lesson, storyScores, day } = round;
-  const saved = savedStory(lesson);
-  if (saved && saved.scores.length > storyScores.length) return;
-  (progress.stories ??= {})[lesson.id] = { scores: [...storyScores], day };
-  storeProgress();
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(progress));
+  } catch {
+    // Keep progress available for this visit.
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+}
+
+function cover(entry) {
+  const sources = {
+    'morning-train': 'ralina-train.webp',
+    'library-card': 'ralina-library.webp',
+    'market-list': 'ralina-market.webp',
+    'rainy-picnic-story': 'ralina-picnic.webp',
+    'bike-commute-story': 'ralina-bike.webp',
+    'community-garden-story': 'ralina-garden.webp',
+  };
+  return `<img class="cover" src="assets/${sources[entry.id]}" alt="">`;
+}
+
+function row(title, description, attrs, badge) {
+  return `<button class="row" type="button" ${attrs}>
+    <img class="level-photo" src="assets/ralina-${({ A1: 'train', A2: 'market', B1: 'picnic' })[badge]}.webp" alt="">
+    <span class="row-label"><strong>${escapeHtml(title)} <span class="level-name">${escapeHtml(levels[badge].label)}</span></strong>
+      <small>${escapeHtml(description)}</small></span>
+    <span class="arrow" aria-hidden="true">›</span>
+  </button>`;
+}
+
+function button(label, action, className = 'primary') {
+  return `<button type="button" class="${className}" data-action="${action}">${label}</button>`;
 }
 
 function currentPart() {
-  return round.lesson.parts[round.partIndex];
-}
-
-function loadPart() {
-  round.answers = [];
-  round.started = false;
-  round.unlocked = false;
-  round.checked = false;
-  audio.src = "./assets/audio/" + currentPart().audio + ".mp3";
-  render(true);
-}
-
-function openLesson(lesson, daily = false) {
-  selectLevel(lesson.level);
-  const saved = savedStory(lesson);
-  const storyScores = saved ? [...saved.scores] : [];
-  const day = daily ? dateKey() : Number.isInteger(saved?.day) ? saved.day : null;
-  round = {
-    lesson,
-    daily: day !== null,
-    day,
-    partIndex: storyScores.length,
-    storyScores,
-    earned: 0,
-    finished: false,
-  };
-  view = "round";
-  if (storyScores.length === lesson.parts.length) {
-    finish();
-    return;
-  }
-  loadPart();
-}
-
-function home() {
-  const daily = dailyLesson();
-  const today = progress.daily[dateKey()] ?? [];
-  const completedToday = today.includes(daily.id) || (level === "A1–A2" && today.includes(level));
-  const dailyLabel = savedStory(daily) ? 'Продолжить' : completedToday ? 'Повторить' : 'Начать';
-  return [
-    '<section class="hero">',
-    '<div><p class="eyebrow">Английский на слух</p>',
-    '<h1 tabindex="-1" lang="en">Listening<br><em>Practice</em></h1>',
-    '<p class="lede">Короткие тренировки A1–A2 и истории по частям для B1.</p></div>',
-    '<figure class="photo"><img src="./assets/london.jpg" alt="" fetchpriority="high">',
-    '<figcaption lang="en">London after dark</figcaption></figure>',
-    '</section><section class="section" aria-labelledby="choose">',
-    '<div class="section-head"><h2 id="choose">Выбери уровень</h2><span class="small">' + lessons.length + ' тренировок</span></div>',
-    '<div class="levels">',
-    ...levels.map(item => '<button type="button" class="level" data-action="level" data-level="' + item.id + '">' +
-      '<strong>' + item.id + '</strong><small>' + item.detail + '</small><span class="arrow" aria-hidden="true">→</span></button>'),
-    '</div></section>',
-    '<section class="daily" aria-labelledby="daily"><div><h3 id="daily">Задание дня</h3>',
-    '<p class="small">' + level + ' · <span lang="en">' + daily.title + '</span></p></div>',
-    '<button type="button" class="button" data-action="daily">' +
-      dailyLabel + ' <span aria-hidden="true">→</span></button></section>',
-  ].join("");
-}
-
-function catalog() {
-  return [
-    '<section class="page-narrow">',
-    '<p class="eyebrow">Уровни A1–B1</p><h1 tabindex="-1">Практика</h1>',
-    '<div class="level-strip" role="group" aria-label="Уровень английского">',
-    ...levels.map(item => '<button type="button" class="quiet" data-action="level" data-level="' + item.id +
-      '" aria-pressed="' + (level === item.id) + '">' + item.id + '</button>'),
-    '</div><div class="lesson-list">',
-    ...levelLessons().map(lesson => {
-      const best = progress.best[lesson.id];
-      const saved = savedStory(lesson);
-      const content = lesson.parts.length > 1 ? lesson.parts.length + ' частей · 3–4 мин' : lesson.questionCount + ' вопроса';
-      let label = best === undefined ? content : 'Лучший: ' + best + '/' + lesson.questionCount;
-      if (saved) {
-        label = saved.scores.length === lesson.parts.length ? 'К результату' :
-          'Продолжить · часть ' + (saved.scores.length + 1);
-      }
-      return '<button type="button" class="lesson-row" data-action="lesson" data-id="' + lesson.id + '">' +
-        '<div><h3 lang="en">' + lesson.title + '</h3><p class="description">' + lesson.description + '</p></div>' +
-        '<div class="row-meta"><span class="small">' + label +
-        '</span><span class="arrow" aria-hidden="true">→</span></div></button>';
-    }),
-    '</div></section>',
-  ].join("");
-}
-
-function player() {
-  return [
-    '<section class="player" aria-labelledby="player-label"><h2 id="player-label">Аудиозапись</h2>',
-    '<div class="player-controls"><button type="button" id="play" class="play" data-action="play" aria-label="Воспроизвести">▶</button>',
-    '<div class="wave" aria-hidden="true">',
-    ...wave.map(height => '<i style="height:' + height + 'px"></i>'),
-    '</div></div><div class="time-row"><span id="elapsed">0:00</span><span id="duration">–:––</span></div>',
-    '<p role="status" id="player-error" class="player-error" hidden>Запись не загрузилась. Попробуй запустить её ещё раз.</p></section>',
-  ].join("");
-}
-
-function quiz() {
-  const { unlocked } = round;
-  if (!unlocked) {
-    return '<button type="button" class="button wide" disabled>К вопросам</button>' +
-      '<p class="small" style="margin-top:8px">Вопросы откроются после первого прослушивания.</p>';
-  }
-  if (!round.started) return '<button type="button" class="button wide" data-action="start-quiz">К вопросам <span aria-hidden="true">→</span></button>';
-
-  return answerForm();
-}
-
-function questionFeedback(question, correct) {
-  const title = correct ? 'Верно!' : 'Верный ответ: <span lang="en">' + question.options[question.answer] + '</span>';
-  return '<div class="feedback' + (correct ? ' good' : '') + '" tabindex="-1"><strong>' +
-    title + '</strong>' + question.explanation + '</div>';
-}
-
-function answerForm() {
-  const { questions } = currentPart();
-  const { checked, answers, partIndex, lesson } = round;
-  const story = lesson.parts.length > 1;
-  const finalPart = partIndex + 1 === lesson.parts.length;
-  return [
-    checked ? '<p class="quiz-summary" tabindex="-1">Верно ' + countCorrect() + ' из ' + questions.length + '</p>' :
-      '<h2 class="quiz-summary" tabindex="-1">' + (story ? 'Вопросы к части' : 'Вопросы к записи') +
-      '</h2><p class="small">Ответы можно менять до проверки.</p>',
-    '<form id="quiz-answers">',
-    ...questions.map((question, index) => {
-      const selected = answers[index];
-      const correct = selected === question.answer;
-      return '<fieldset class="quiz-question"' + (checked ? ' disabled' : '') + '>' +
-        '<legend class="quiz-title" lang="en">' + question.text + '</legend><div class="options">' +
-        question.options.map((option, choice) => {
-          const state = checked && choice === question.answer ? ' right' : checked && choice === selected ? ' wrong' : '';
-          return '<label class="option' + state + '" lang="en">' +
-            '<input type="radio" name="answer-' + index + '" value="' + choice + '" required' +
-            (choice === selected ? ' checked' : '') + '><span>' + option + '</span></label>';
-        }).join("") + '</div>' + (checked ? questionFeedback(question, correct) : '') + '</fieldset>';
-    }),
-    checked ? '<div class="tight-actions"><button type="button" class="quiet" data-action="replay">Переслушать</button>' +
-      '<button type="button" class="button" data-action="next-part">' +
-      (finalPart ? 'К результату' : 'Следующая часть') + '</button></div>' :
-      '<button type="submit" class="button wide" disabled>Проверить</button>',
-    '</form>',
-  ].join("");
-}
-
-function transcript() {
-  const { parts } = round.lesson;
-  const text = parts.length === 1 ? '<p lang="en">' + parts[0].transcript + '</p>' :
-    parts.map((part, index) => '<p><strong>Часть ' + (index + 1) + '</strong></p><p lang="en">' +
-      part.transcript + '</p>').join("");
-  return '<details class="transcript"><summary>Транскрипт</summary>' + text + '</details>';
-}
-
-function countCorrect() {
-  return round.answers.filter((answer, i) => answer === currentPart().questions[i].answer).length;
-}
-
-function metric(value, label) {
-  return '<div class="metric"><strong>' + value + '</strong><span>' + label + '</span></div>';
-}
-
-function result() {
-  const todayStreak = currentStreak();
-  const { totalCorrect, lesson } = round;
-  return [
-    '<p class="eyebrow">Тренировка завершена</p><h1 tabindex="-1">' +
-      (totalCorrect === lesson.questionCount ? 'Отлично!' : 'Готово!') + '</h1>',
-    '<div class="score">',
-    metric(totalCorrect + '/' + lesson.questionCount, "верно"),
-    metric('+' + round.earned, "XP"),
-    metric(todayStreak, "дней подряд"),
-    '</div>',
-    round.earned === 0 ? '<p class="small">XP начисляются за улучшение личного результата.</p>' : '',
-    lesson.parts.length === 1 ? player() : '', transcript(),
-    '<div class="tight-actions"><button type="button" class="quiet" data-action="retry">Пройти ещё раз</button>',
-    '<button type="button" class="button" data-action="lessons">К тренировкам</button></div>',
-  ].join("");
-}
-
-function lessonScreen() {
-  const { partIndex, lesson } = round;
-  const story = lesson.parts.length > 1;
-  const partProgress = story ? '<p class="small story-part">Часть ' + (partIndex + 1) + ' из ' + lesson.parts.length + '</p>' : '';
-  return '<section class="page-narrow"><button type="button" class="quiet back" data-action="lessons">← Практика</button>' +
-    (round.finished ? result() : [
-      '<p class="eyebrow">' + round.lesson.level + (round.daily ? ' · Задание дня' : '') + '</p>',
-      '<h1 tabindex="-1" lang="en">' + round.lesson.title + '</h1>',
-      '<p class="lede">' + round.lesson.description + '</p>',
-      partProgress, player(), '<section class="quiz" id="quiz" aria-label="Вопросы по записи">' + quiz() + '</section>',
-    ].join("")) + '</section>';
-}
-
-function progressScreen() {
-  const passed = lessons.filter(lesson => Object.hasOwn(progress.best, lesson.id));
-  return [
-    '<section class="page-narrow"><h1 tabindex="-1">Твой прогресс</h1>',
-    '<div class="score">', metric(score(), "XP"), metric(passed.length + '/' + lessons.length, "пройдено"),
-    metric(currentStreak(), "дней подряд"), '</div>',
-    '<p class="lede">Каждый верный ответ, который улучшает твой лучший результат в тренировке, даёт 10 XP.</p>',
-    '<div class="section"><h2>По уровням</h2><div class="level-strip">',
-    ...levels.map(item => {
-      const available = lessons.filter(lesson => lesson.level === item.id);
-      const completed = passed.filter(lesson => lesson.level === item.id);
-      return '<button type="button" class="quiet" data-action="level" data-level="' + item.id + '">' +
-        item.id + ' · ' + completed.length + '/' + available.length + '</button>';
-    }),
-    '</div></div><details class="transcript credits"><summary>Источники материалов</summary>',
-    '<ul><li>Тексты и вопросы подготовлены для приложения. Записи синтезированы с помощью ',
-    '<a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener noreferrer">Kokoro v1.0</a> (Apache 2.0).</li>',
-    '<li>Фото Лондона — <a href="https://unsplash.com/photos/rk3_3SpcnT4" target="_blank" rel="noopener noreferrer">Marc Kleen</a>, ',
-    '<a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>.</li>',
-    '<li>Cormorant Garamond, Inter и Manrope распространяются по SIL Open Font License.</li></ul>',
-    '</details></section>',
-  ].join("");
-}
-
-function updateTabs() {
-  const tab = view === "round" ? "lessons" : view;
-  for (const button of document.querySelectorAll(".tabbar button")) {
-    if (button.dataset.action === tab) button.setAttribute("aria-current", "page");
-    else button.removeAttribute("aria-current");
-  }
-  if (view === "home") telegram?.BackButton?.hide();
-  else telegram?.BackButton?.show();
-}
-
-function render(scroll = false) {
-  const renderers = { home, lessons: catalog, progress: progressScreen, round: lessonScreen };
-  screen.innerHTML = renderers[view]();
-  document.querySelector("#points").textContent = score() + " XP";
-  updateTabs();
-  updatePlayer();
-  if (scroll) {
-    window.scrollTo(0, 0);
-    screen.querySelector("h1")?.focus({ preventScroll: true });
-  }
-}
-
-function refreshQuiz(focusSelector) {
-  const section = document.querySelector("#quiz");
-  if (!section) return;
-  section.innerHTML = quiz();
-  const focus = section.querySelector(focusSelector);
-  focus?.focus({ preventScroll: true });
-  focus?.scrollIntoView({ block: "nearest" });
+  return lesson.parts?.[partIndex] ?? lesson;
 }
 
 function time(seconds) {
-  if (!Number.isFinite(seconds)) return "–:––";
-  return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+  if (!Number.isFinite(seconds)) return '–:––';
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
 }
 
-function updatePlayer() {
-  const play = document.querySelector("#play");
+function player() {
+  return `<section class="player" aria-label="Аудиоплеер">
+    <div class="player-row">
+      <button class="play" type="button" data-action="play" aria-label="Воспроизвести">▶</button>
+      <div class="timeline">
+        <span class="time-value" id="elapsed">0:00</span><input type="range" min="0" max="1" value="0" step="0.1" id="seek" aria-label="Позиция в записи">
+        <span class="time-value" id="duration">–:––</span>
+      </div>
+    </div>
+    <p id="audio-error" class="audio-note" role="status" hidden></p>
+  </section>`;
+}
+
+function syncPlayer() {
+  const play = screen.querySelector('.play');
   if (!play) return;
-  const failed = audio.error || !document.querySelector("#player-error").hidden;
-  const playing = !failed && !audio.paused && !audio.ended;
-  play.textContent = playing ? "Ⅱ" : failed || audio.ended ? "↻" : "▶";
-  const label = failed ? "Повторить загрузку" : playing ? "Пауза" :
-    audio.ended ? "Воспроизвести снова" : "Воспроизвести";
-  play.setAttribute("aria-label", label);
-  document.querySelector("#elapsed").textContent = time(audio.currentTime);
-  document.querySelector("#duration").textContent = time(audio.duration);
-  const playedFraction = audio.currentTime / audio.duration;
-  document.querySelectorAll(".wave i").forEach((bar, i) => {
-    bar.classList.toggle("listened", (i + 1) / wave.length <= playedFraction);
-  });
+  play.textContent = audio.paused ? '▶' : 'Ⅱ';
+  play.setAttribute('aria-label', audio.paused ? 'Воспроизвести' : 'Пауза');
+  play.setAttribute('aria-pressed', String(!audio.paused));
+  const seek = screen.querySelector('#seek');
+  const durationKnown = Number.isFinite(audio.duration) && audio.duration > 0;
+  seek.disabled = !durationKnown;
+  seek.max = durationKnown ? audio.duration : 1;
+  seek.value = audio.currentTime;
+  seek.setAttribute('aria-valuetext', time(audio.currentTime));
+  screen.querySelector('#elapsed').textContent = time(audio.currentTime);
+  screen.querySelector('#duration').textContent = time(audio.duration);
+  const error = screen.querySelector('#audio-error');
+  error.textContent = playingError;
+  error.hidden = !playingError;
 }
 
-function showAudioError() {
-  const message = document.querySelector("#player-error");
-  if (!message) return;
-  message.hidden = false;
-  updatePlayer();
+function homeMarkup() {
+  const resume = resumeStory();
+  const story = lessons.find(entry => entry.id === resume?.id);
+  const isComplete = entry => Object.hasOwn(progress.best, entry.id);
+  const featured = story ?? lessons.find(entry => !isComplete(entry)) ?? lessons[0];
+  const featuredLevel = Object.keys(catalog).find(id => catalog[id].includes(featured.id));
+  const complete = lessons.filter(isComplete).length;
+  const percent = Math.round(100 * complete / lessons.length);
+  const detail = story
+    ? `B1 · Часть ${resume.index + 1} из ${story.parts.length}`
+    : `${featuredLevel} · ${complete === 0 ? 'Первый урок' : complete < lessons.length ? 'Следующий урок' : 'Повторение'}`;
+  return `<h1 class="home-title">Аудирование</h1>
+    <div class="progress-card">
+      <span class="completion-ring" style="--completion:${percent}%" aria-hidden="true"><span>${percent}%</span></span>
+      <span><strong>Твой прогресс</strong><small>Пройдено ${complete} из ${lessons.length} уроков</small></span>
+    </div>
+    <h2 class="section-head">Текущий урок</h2>
+    <button class="hero" type="button" data-action="${story ? 'resume' : 'featured'}" data-feature="${featured.id}" data-feature-level="${featuredLevel}">
+      <span class="hero-copy">
+        <small>${detail}</small>
+        <strong lang="en">${escapeHtml(featured.title)}</strong>
+        <span>${story ? 'Продолжить' : 'Начать урок'}</span>
+      </span>
+      <span class="hero-arrow" aria-hidden="true">→</span>
+    </button>
+    <button class="row daily-row" type="button" data-action="daily"><span class="row-label"><strong>Задание дня</strong><small lang="en">${escapeHtml(lessons.find(entry => entry.id === dailyId()).title)}</small></span>${icon('chevron')}</button>
+    <h2 class="section-head">Выбери уровень</h2>
+    <div class="stack level-list">${Object.entries(levels).map(([id, info]) =>
+      row(id, info.description, `data-level="${id}"`, id),
+    ).join('')}</div>`;
 }
 
-async function playAudio(restart = false) {
-  const message = document.querySelector("#player-error");
-  if (!message) return;
-  const failed = audio.error || !message.hidden;
-  message.hidden = true;
+function catalogMarkup() {
+  const entries = catalog[level].map(id => lessons.find(entry => entry.id === id));
+  const [first, ...others] = entries;
+  const entryText = entry => {
+    const resume = resumeStory();
+    const description = resume?.id === entry.id
+      ? `Продолжить с части ${resume.index + 1} из ${entry.parts.length}`
+      : entry.parts ? `${entry.description} · ${entry.parts.length} частей` : entry.description;
+    return `<span class="row-label"><strong lang="en">${escapeHtml(entry.title)}</strong>
+      <small>${escapeHtml(description)}</small></span><span class="arrow" aria-hidden="true">›</span>`;
+  };
+  return `<p class="kicker">${level} · ${entries.length} ${entries.length === 1 ? 'тренировка' : 'тренировки'}</p>
+    <h1>${levels[level].label}</h1><p class="lead">${levels[level].description}</p>
+    <button class="catalog-feature" type="button" data-lesson="${first.id}">
+      ${cover(first)}<span class="row">${entryText(first)}</span>
+    </button>
+    <div class="stack">${others.map(entry => `<button class="row" type="button" data-lesson="${entry.id}">
+      <span class="thumb">${cover(entry)}</span>${entryText(entry)}</button>`).join('')}</div>`;
+}
 
-  try {
-    if (failed) {
-      audio.load();
-    } else if (!audio.ended) {
-      // Calling play() at the end already restarts the media. A second seek can race that restart.
-      if (restart) audio.currentTime = 0;
-      else if (!audio.paused) {
+function partHeading() {
+  const count = lesson.parts?.length;
+  return `<p class="kicker">Аудирование · ${level}${count ? ` · Часть ${partIndex + 1} из ${count}` : ''}</p>
+    <h1 class="lesson-title" lang="en">${escapeHtml(lesson.title)}</h1>
+    ${count ? `<div class="segments" aria-hidden="true">${Array.from({ length: count }, (_, n) =>
+      `<span class="${n <= partIndex ? 'covered' : ''}"></span>`,
+    ).join('')}</div>` : ''}`;
+}
+
+function questionsMarkup() {
+  const items = currentPart().questions.map((question, index) => `<fieldset class="question" lang="en">
+    <legend>${index + 1}. ${escapeHtml(question.text)}</legend>
+    ${question.options.map((option, value) => `<label class="choice">
+      <input type="radio" name="q${index}" value="${value}" ${picks[index] === value ? 'checked' : ''}>
+      <span>${escapeHtml(option)}</span></label>`).join('')}
+  </fieldset>`).join('');
+  return `<h2 class="question-title" tabindex="-1">Вопросы к записи</h2><p class="lead">Ответы можно менять до проверки.</p>
+    <form id="answers"><div class="stack">${items}</div><div class="actions answer-actions">
+    <p class="answer-count" aria-live="polite"></p><button class="primary" type="submit" disabled>Проверить</button></div></form>`;
+}
+
+function reviewMarkup() {
+  const part = currentPart();
+  const items = part.questions.map((question, index) => {
+    const correct = picks[index] === question.answer;
+    return `<article class="feedback ${correct ? 'good' : ''}">
+      <strong><span aria-hidden="true">${correct ? '✓' : '×'}</span> ${index + 1}. ${correct ? 'Верно' : 'Пока неверно'}</strong>
+      <p lang="en">${escapeHtml(question.text)}</p>
+      ${correct ? '' : `<p>Твой ответ: <span lang="en">${escapeHtml(question.options[picks[index]])}</span></p>`}
+      <p>Правильный ответ: <span lang="en">${escapeHtml(question.options[question.answer])}</span></p>
+      <p>${escapeHtml(question.explanation)}</p></article>`;
+  }).join('');
+  return `<h2 tabindex="-1">Результат · ${score} из ${part.questions.length}</h2>
+    <div class="stack" style="margin-top: 12px">${items}<details><summary>Транскрипт</summary>
+    <p lang="en">${escapeHtml(part.transcript)}</p></details></div>
+    <div class="actions">${button(lesson.parts && partIndex + 1 < lesson.parts.length
+      ? 'Следующая часть' : 'Завершить тренировку', 'next')}</div>`;
+}
+
+function render(focus = true) {
+  back.hidden = page === 'home';
+  if (page === 'home') telegram?.BackButton?.hide();
+  else telegram?.BackButton?.show();
+  document.querySelector('.shell').dataset.page = page;
+  const active = { home: 'home', levels: 'levels', search: 'levels', catalog: 'levels', overview: 'levels', questions: 'practice', review: 'practice', done: 'practice', progress: 'progress' }[page];
+  for (const tab of document.querySelectorAll('.bottom-nav button')) {
+    if (tab.dataset.nav === active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  }
+  switch (page) {
+    case 'home': screen.innerHTML = homeMarkup(); break;
+    case 'catalog': screen.innerHTML = catalogMarkup(); break;
+    case 'overview': screen.innerHTML = overviewMarkup(); break;
+    case 'search':
+      screen.innerHTML = '<h1>Уроки</h1><label class="search-field">' + icon('search') + '<input id="lesson-search" type="search" placeholder="Название или уровень" aria-label="Поиск уроков"></label><div class="stack" id="search-results">' + matchingLessons() + '</div>';
+      break;
+    case 'levels':
+      screen.innerHTML = '<h1>Уровни</h1><div class="stack level-picker">' + Object.entries(levels).map(([id, info]) => row(id, info.description, 'data-level="' + id + '"', id)).join('') + '</div>';
+      break;
+    case 'progress': screen.innerHTML = progressMarkup(); break;
+    case 'questions':
+      screen.innerHTML = partHeading() + `<div class="audio-card">${cover(lesson)}${player()}</div>` + questionsMarkup();
+      break;
+
+    case 'review': screen.innerHTML = partHeading() + player() + reviewMarkup(); break;
+    case 'done':
+      screen.innerHTML = `<section class="done"><h1>Тренировка завершена</h1><div class="mascot" aria-hidden="true"></div>
+        <div class="finish-stat"><strong>${roundScores.reduce((total, value) => total + value, 0)} из ${(lesson.parts ?? [lesson]).reduce((total, part) => total + part.questions.length, 0)}</strong><span>Верных ответов</span></div>
+        <div class="actions">${button('К тренировкам', 'catalog')}</div></section>`;
+      break;
+  }
+  syncPlayer();
+  if (page === 'questions') enableCheck();
+  if (focus) {
+    window.scrollTo(0, 0);
+    const heading = screen.querySelector('h2[tabindex], h1');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus({ preventScroll: true });
+  }
+}
+
+function enableCheck() {
+  const answered = Object.keys(picks).length;
+  const total = currentPart().questions.length;
+  screen.querySelector('[type="submit"]').disabled = answered !== total;
+  screen.querySelector('.answer-count').textContent = `Ответы: ${answered} из ${total}`;
+}
+
+function go(target) {
+  if (!['questions', 'review'].includes(target)) audio.pause();
+  page = target;
+  render();
+}
+
+function loadPart(index, target = 'overview') {
+  partIndex = index;
+  picks = {};
+  roundChecked = false;
+  playingError = '';
+  audio.src = `assets/audio/${currentPart().audio ?? lesson.id}.mp3`;
+  go(target);
+}
+
+function openLesson(id, daily = false, target = 'overview') {
+  const entry = lessons.find(item => item.id === id);
+  if (!entry) return;
+  progress = loadProgress(progress);
+  lesson = entry;
+  level = levelOf(id);
+  progress.level = level;
+  const saved = savedStory(entry);
+  roundScores = saved ? [...saved.scores] : [];
+  dailyDate = daily ? todayKey() : saved?.day ?? null;
+  if (entry.parts) {
+    progress.activeStory = id;
+    progress.stories[id] ??= { scores: [], day: dailyDate };
+  }
+  save();
+  loadPart(roundScores.length, target);
+}
+
+back.addEventListener('click', () => {
+  const previous = { levels: 'home', search: 'levels', progress: 'home', catalog: 'levels', overview: 'catalog', questions: 'overview', review: 'catalog', done: 'catalog' };
+  if (previous[page]) go(previous[page]);
+});
+document.querySelector('#home').addEventListener('click', () => go('home'));
+
+screen.addEventListener('click', async event => {
+  const control = event.target.closest('button');
+  if (!control) return;
+  if (control.dataset.level) {
+    level = control.dataset.level;
+    progress = loadProgress(progress);
+    progress.level = level;
+    save();
+    go('catalog');
+  }
+  if (control.dataset.lesson) {
+    level = levelOf(control.dataset.lesson);
+    openLesson(control.dataset.lesson);
+  }
+  switch (control.dataset.action) {
+    case 'play':
+      if (audio.paused) {
+        try {
+          if (audio.error) audio.load();
+          await audio.play();
+          playingError = '';
+        } catch (error) {
+          if (error.name !== 'AbortError') playingError = 'Не удалось воспроизвести. Попробуй ещё раз.';
+        }
+        syncPlayer();
+      } else {
         audio.pause();
-        return;
       }
-    }
-    await audio.play();
-  } catch (error) {
-    if (error.name !== "AbortError" && message.isConnected) showAudioError();
+      break;
+    case 'catalog': go('catalog'); break;
+    case 'practice': startPractice(); break;
+    case 'open-questions':
+      startPractice();
+      screen.querySelector('.question-title')?.scrollIntoView();
+      screen.querySelector('.question-title')?.focus({ preventScroll: true });
+      break;
+    case 'featured': level = control.dataset.featureLevel; openLesson(control.dataset.feature); break;
+    case 'resume': openLesson(resumeStory()?.id); break;
+    case 'daily': openLesson(dailyId(), true); break;
+    case 'next':
+      if (lesson.parts && partIndex + 1 < lesson.parts.length) {
+        loadPart(partIndex + 1, 'questions');
+      } else {
+        go('done');
+      }
+      break;
   }
-  updatePlayer();
-}
-
-function finish() {
-  if (round.finished) return;
-  const { lesson, day, daily } = round;
-  const correct = lesson.parts.length > 1 ? round.storyScores.reduce((total, score) => total + score, 0) : countCorrect();
-  const prior = progress.best[lesson.id] ?? 0;
-  progress.best[lesson.id] = Math.max(prior, correct);
-  if (progress.stories) delete progress.stories[lesson.id];
-  const today = dateKey();
-  if (!progress.days.includes(today)) progress.days.push(today);
-  if (daily && day === today) {
-    const completed = (progress.daily[day] ??= []);
-    if (!completed.includes(lesson.id)) completed.push(lesson.id);
-  }
-  round.earned = 10 * Math.max(0, correct - prior);
-  round.totalCorrect = correct;
-  round.finished = true;
-  audio.pause();
-  storeProgress();
-  render(true);
-}
-
-const actions = {
-  home: () => navigate("home"),
-  lessons: () => navigate("lessons"),
-  progress: () => navigate("progress"),
-  level: button => {
-    const wasCatalog = view === "lessons";
-    selectLevel(button.dataset.level);
-    navigate("lessons");
-    if (wasCatalog) screen.querySelector('[aria-pressed="true"]')?.focus();
-  },
-  daily: () => openLesson(dailyLesson(), true),
-  lesson: button => openLesson(lessons.find(lesson => lesson.id === button.dataset.id)),
-  retry: () => openLesson(round.lesson, round.daily),
-  play: () => playAudio(),
-  replay: () => playAudio(true),
-  "start-quiz": () => {
-    if (!round.unlocked) return;
-    round.started = true;
-    refreshQuiz(".quiz-summary");
-  },
-  "next-part": () => {
-    if (!round.checked) return;
-    if (round.partIndex + 1 === round.lesson.parts.length) {
-      finish();
-      return;
-    }
-    round.partIndex += 1;
-    loadPart();
-  },
-};
-
-screen.addEventListener("change", event => {
-  const form = event.target.closest("#quiz-answers");
-  const submit = form?.querySelector('button[type="submit"]');
-  if (submit) submit.disabled = !form.checkValidity();
 });
 
-screen.addEventListener("submit", event => {
-  const form = event.target;
-  if (form.id !== "quiz-answers") return;
+screen.addEventListener('input', event => {
+  if (event.target.id === 'lesson-search') {
+    document.querySelector('#search-results').innerHTML = matchingLessons(event.target.value);
+  }
+  if (event.target.id === 'seek' && Number.isFinite(audio.duration)) {
+    audio.currentTime = Number(event.target.value);
+  }
+  if (page === 'questions' && event.target.type === 'radio') {
+    picks[Number(event.target.name.slice(1))] = Number(event.target.value);
+    enableCheck();
+  }
+});
+
+screen.addEventListener('submit', event => {
+  if (event.target.id !== 'answers' || roundChecked) return;
   event.preventDefault();
-  if (round.checked || !form.checkValidity()) return;
-
-  const choices = new FormData(form);
-  round.answers = currentPart().questions.map((_, index) => Number(choices.get("answer-" + index)));
-  round.checked = true;
-  const correct = countCorrect();
-  if (round.lesson.parts.length > 1) {
-    round.storyScores.push(correct);
-    saveStory();
+  const questions = currentPart().questions;
+  if (Object.keys(picks).length !== questions.length) return;
+  roundChecked = true;
+  score = questions.filter((question, index) => question.answer === picks[index]).length;
+  progress = loadProgress(progress);
+  const completed = !lesson.parts || partIndex + 1 === lesson.parts.length;
+  roundScores[partIndex] = score;
+  if (lesson.parts && !completed) {
+    const latest = savedStory(lesson);
+    if (!latest || latest.scores.length <= roundScores.length) {
+      progress.stories[lesson.id] = { scores: [...roundScores], day: dailyDate };
+    }
+    progress.activeStory = lesson.id;
   }
-  telegram?.HapticFeedback?.notificationOccurred(correct === currentPart().questions.length ? "success" : "error");
-  refreshQuiz(".quiz-summary");
+  if (completed) {
+    const total = roundScores.reduce((sum, item) => sum + item, 0);
+    progress.best[lesson.id] = Math.max(progress.best[lesson.id] ?? 0, total);
+    if (lesson.parts) delete progress.stories[lesson.id];
+    const today = todayKey();
+    if (!progress.days.includes(today)) progress.days.push(today);
+    if (dailyDate === today) {
+      const completedToday = (progress.daily[today] ??= []);
+      if (!completedToday.includes(lesson.id)) completedToday.push(lesson.id);
+    }
+  }
+  save();
+  audio.pause();
+  go('review');
 });
 
-document.addEventListener("click", event => {
-  const button = event.target.closest("button[data-action]");
-  if (button && !button.disabled) actions[button.dataset.action]?.(button);
-});
-for (const event of ["timeupdate", "loadedmetadata", "play", "pause", "emptied"]) {
-  audio.addEventListener(event, updatePlayer);
+for (const name of ['loadedmetadata', 'durationchange', 'timeupdate', 'play', 'pause', 'ended', 'emptied']) {
+  audio.addEventListener(name, syncPlayer);
 }
-audio.addEventListener("ended", () => {
-  updatePlayer();
-  if (round && !round.unlocked) {
-    round.unlocked = true;
-    refreshQuiz('[data-action="start-quiz"]');
-  }
+audio.addEventListener('error', () => {
+  playingError = 'Не удалось загрузить запись. Нажми воспроизведение, чтобы повторить.';
+  syncPlayer();
 });
-audio.addEventListener("error", showAudioError);
-window.addEventListener("storage", event => {
-  if (event.key !== storageKey) return;
-  progress = loadProgress();
-  if (view === "round") document.querySelector("#points").textContent = score() + " XP";
-  else render();
+document.querySelector('#menu').innerHTML = icon('menu');
+document.querySelector('#menu').addEventListener('click', () => go('levels'));
+document.querySelector('#search').innerHTML = icon('search');
+document.querySelector('#search').addEventListener('click', () => {
+  go('search');
+  document.querySelector('#lesson-search').focus();
 });
-
+const tabs = [
+  ['home', 'home', 'Главная'],
+  ['levels', 'book', 'Уроки'],
+  ['practice', 'headphones', 'Практика'],
+  ['progress', 'layers', 'Прогресс'],
+];
+const nav = document.querySelector('.bottom-nav');
+nav.innerHTML = tabs.map(([id, shape, label]) => '<button type="button" data-nav="' + id + '">' + icon(shape) + '<span>' + label + '</span></button>').join('');
+nav.addEventListener('click', event => {
+  const tab = event.target.closest('button');
+  if (!tab) return;
+  if (tab.dataset.nav === 'practice') {
+    if (page !== 'review' && page !== 'done') startPractice();
+  } else go(tab.dataset.nav);
+});
 function connectTelegram() {
   const webApp = window.Telegram?.WebApp;
   if (!webApp || telegram) return;
-
   telegram = webApp;
-  telegram.BackButton?.onClick(() => navigate(view === "round" ? "lessons" : "home"));
-  updateTabs();
+  telegram.BackButton?.onClick(() => back.click());
+  if (page !== 'home') telegram.BackButton?.show();
   telegram.ready();
   telegram.expand();
 }
-
-document.querySelector("#telegram-sdk").addEventListener("load", connectTelegram, { once: true });
-render();
+document.querySelector('#telegram-sdk').addEventListener('load', connectTelegram, { once: true });
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey) return;
+  progress = loadProgress(progress);
+  if (['home', 'progress', 'catalog'].includes(page)) render(false);
+});
+render(false);
 connectTelegram();
-

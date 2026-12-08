@@ -1,4 +1,4 @@
-export const lessons = [
+const lessons = [
   {
     "id": "morning-train",
     "level": "A1–A2",

@@ -26,6 +26,8 @@ function totalXp() {
 
 
 const screen = document.querySelector('#screen');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let screenTransition;
 const back = document.querySelector('#back');
 const audio = new Audio();
 audio.preload = 'metadata';
@@ -514,6 +516,13 @@ function go(target) {
   if (target === 'home') practiceContext = false;
   page = target;
   render();
+  screenTransition?.cancel();
+  if (!reduceMotion.matches) {
+    screenTransition = screen.animate?.(
+      [{ opacity: 0.8, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 150, easing: 'ease-out' },
+    );
+  }
 }
 
 function loadPart(index, target = 'overview') {

@@ -207,3 +207,16 @@ main { padding-top: 15px; }
 .transcript-evidence { background:#f7dca1; color:#312116; text-decoration:underline; text-decoration-color:#835324; text-underline-offset:.2em; }
 .evidence-help { font-size:13px; color:var(--ae-role-muted); }
 details sup { margin-inline:2px; color:var(--ae-role-heading); font-size:.65em; font-weight:700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bottom-nav button, .choice, .format-switch button {
+    transition: background-color var(--ae-motion-quick) var(--ae-motion-ease),
+      border-color var(--ae-motion-quick) var(--ae-motion-ease);
+  }
+  .primary, .entry-start, .play {
+    transition: scale var(--ae-motion-quick) var(--ae-motion-ease);
+  }
+  :is(.primary, .entry-start, .play):active:not(:disabled) {
+    scale: .985;
+  }
+}

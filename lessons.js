@@ -1,5 +1,485 @@
 const lessons = [
   {
+    "id": "yellow-umbrella-story",
+    "level": "A1",
+    "title": "The Yellow Umbrella",
+    "description": "Чужой зонт приводит Мию к неожиданному сюрпризу",
+    "cover": "umbrella",
+    "voice": "bf_emma",
+    "speed": 0.72,
+    "parts": [
+      {
+        "audio": "yellow-umbrella-story-1",
+        "title": "The Wrong Umbrella",
+        "transcript": "It is Friday, and Mia is in a café. It starts to rain. Mia takes a yellow umbrella by the door and runs to the bus stop. At the bus stop, she sees a small name on the umbrella: Ben. Her umbrella is yellow too, but this one is not hers. Then she finds a little note inside.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Where does Mia take the umbrella?",
+            "options": [
+              "At the café.",
+              "On the bus.",
+              "At home."
+            ],
+            "answer": 0,
+            "explanation": "Мия берёт зонт у двери кафе.",
+            "evidence": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "Whose name is on the umbrella?",
+            "options": [
+              "Mia.",
+              "Ben.",
+              "Anna."
+            ],
+            "answer": 1,
+            "explanation": "На зонте написано имя Ben.",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "duration": 22
+      },
+      {
+        "audio": "yellow-umbrella-story-2",
+        "title": "The Note",
+        "transcript": "Mia opens the note. It says: Meet me by the park gate at five. There is a little picture of a star under the words. Mia knows a boy called Ben, but he is in another town today. She looks at her phone. It is ten to five, and the park is just across the street.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Where is the meeting?",
+            "options": [
+              "Inside the café.",
+              "At the bus stop.",
+              "By the park gate."
+            ],
+            "answer": 2,
+            "explanation": "В записке просят подойти к воротам парка.",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "What is on the note?",
+            "options": [
+              "A star.",
+              "A flower.",
+              "A bus."
+            ],
+            "answer": 0,
+            "explanation": "Под словами нарисована звезда.",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "duration": 21
+      },
+      {
+        "audio": "yellow-umbrella-story-3",
+        "title": "Two Yellow Umbrellas",
+        "transcript": "A girl is waiting by the park gate. She has a yellow umbrella too. Mia sees her own name on it. The girl laughs and gives it back. She says her name is Anna, and Ben is her brother. Then Anna points to a blue box next to the gate. She says the box is for Mia.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What does Anna give back to Mia?",
+            "options": [
+              "The note.",
+              "Mia's umbrella.",
+              "A blue box."
+            ],
+            "answer": 1,
+            "explanation": "Анна возвращает Мие её зонт с её именем.",
+            "evidence": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "Who is Ben?",
+            "options": [
+              "Mia's brother.",
+              "Anna's teacher.",
+              "Anna's brother."
+            ],
+            "answer": 2,
+            "explanation": "Анна говорит, что Бен — её брат.",
+            "evidence": [
+              4
+            ]
+          }
+        ],
+        "duration": 20
+      },
+      {
+        "audio": "yellow-umbrella-story-4",
+        "title": "Under the Lid",
+        "transcript": "Mia opens the blue box. There are two cakes inside and a card from Ben. The card says: Happy birthday, Mia! Ben could not come, so he asked Anna to bring the cakes. Mia shows Anna the note with the star. Anna smiles: she wrote the note for Ben, not for Mia. The wrong umbrella brought Mia to her own birthday surprise.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why are there cakes in the box?",
+            "options": [
+              "It is Mia's birthday.",
+              "Anna wants to sell them.",
+              "Ben is hungry."
+            ],
+            "answer": 0,
+            "explanation": "На открытке Бен поздравляет Мию с днём рождения.",
+            "evidence": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "Who wrote the note with the star?",
+            "options": [
+              "Mia.",
+              "Anna.",
+              "Ben."
+            ],
+            "answer": 1,
+            "explanation": "Анна говорит, что сама написала записку.",
+            "evidence": [
+              4,
+              5
+            ]
+          }
+        ],
+        "duration": 25
+      }
+    ],
+    "duration": 88
+  },
+  {
+    "id": "midnight-library-story",
+    "level": "A2",
+    "title": "The Library at Midnight",
+    "description": "Запись с собственным именем ведёт Лену к старой тайне",
+    "cover": "recorder",
+    "voice": "bf_alice",
+    "speed": 0.85,
+    "parts": [
+      {
+        "audio": "midnight-library-story-1",
+        "title": "The Recording",
+        "transcript": "Lena was helping her aunt close the library when she found an old recorder in a returns box. She pressed play, expecting music. Instead, a girl said Lena's full name and told her to look behind the clock at midnight. The voice sounded strangely familiar, but the date on the recording was twenty years old. Lena had never heard the message before.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Where did Lena find the recorder?",
+            "options": [
+              "Behind the clock.",
+              "In a returns box.",
+              "In her aunt's bag."
+            ],
+            "answer": 1,
+            "explanation": "Диктофон лежал в ящике для возврата книг.",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "Why was the date strange?",
+            "options": [
+              "The message was recorded twenty years ago.",
+              "The recorder showed tomorrow's date.",
+              "Lena had recorded it that morning."
+            ],
+            "answer": 0,
+            "explanation": "Запись сделана двадцать лет назад, хотя в ней звучит имя Лены.",
+            "evidence": [
+              2,
+              3
+            ]
+          }
+        ],
+        "duration": 21
+      },
+      {
+        "audio": "midnight-library-story-2",
+        "title": "Behind the Clock",
+        "transcript": "Lena did not want to wait until midnight. She went to the old clock and reached behind it, but found nothing. Then she noticed that the clock had stopped at twelve. She moved the hand away from twelve and back again. A small door opened, and a photo fell out. The girl in the photo looked just like Lena.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What made the little door open?",
+            "options": [
+              "Lena rang a bell.",
+              "Lena turned the hand back to twelve.",
+              "Lena waited until midnight."
+            ],
+            "answer": 1,
+            "explanation": "Дверца открылась, когда Лена вернула стрелку на двенадцать.",
+            "evidence": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "What fell out?",
+            "options": [
+              "A photo.",
+              "A key.",
+              "A second recorder."
+            ],
+            "answer": 0,
+            "explanation": "Из маленькой дверцы выпала фотография.",
+            "evidence": [
+              4
+            ]
+          }
+        ],
+        "duration": 18
+      },
+      {
+        "audio": "midnight-library-story-3",
+        "title": "A Shared Name",
+        "transcript": "Lena showed the photo to her aunt. Her aunt explained that the girl was Lena's mother, who had used the same first and last name before she got married. As a teenager, she had made a treasure hunt for her friends. On the back of the photo was a line about a book that nobody could borrow. Lena's aunt immediately looked at the reading table.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why did the voice say Lena's full name?",
+            "options": [
+              "Lena had recorded the message.",
+              "Her mother used to have the same name.",
+              "The girl on the tape was her aunt."
+            ],
+            "answer": 1,
+            "explanation": "До замужества у мамы были те же имя и фамилия.",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "What was written on the back of the photo?",
+            "options": [
+              "The date the library opened.",
+              "A friend's address.",
+              "A clue about a book nobody could borrow."
+            ],
+            "answer": 2,
+            "explanation": "На обороте была подсказка о книге, которую нельзя взять домой.",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "duration": 20
+      },
+      {
+        "audio": "midnight-library-story-4",
+        "title": "The Last Page",
+        "transcript": "On the reading table was a large book that visitors could only use inside the library. Lena turned to the last page and found a note from her mother. It asked whoever found it to leave a question for the next reader. Below the note, Lena saw a question in her aunt's handwriting about where the sisters would be in twenty years. Lena wrote: Back here, looking for you.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why could nobody borrow the book?",
+            "options": [
+              "It was too old to read.",
+              "It belonged to Lena.",
+              "Visitors could only read it inside."
+            ],
+            "answer": 2,
+            "explanation": "Книгой разрешалось пользоваться только в библиотеке.",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "What was the treasure hunt asking readers to do?",
+            "options": [
+              "Take the book home.",
+              "Leave a question for someone else.",
+              "Record a new cassette."
+            ],
+            "answer": 1,
+            "explanation": "Мама просила каждого нашедшего оставить вопрос следующему читателю.",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "duration": 21
+      }
+    ],
+    "duration": 81
+  },
+  {
+    "id": "last-light-ferry-story",
+    "level": "B1",
+    "title": "The Last Light on the Ferry",
+    "description": "Один сигнал может спасти старый паром, но у улики есть изъян",
+    "cover": "ferry",
+    "voice": "af_sarah",
+    "speed": 0.91,
+    "parts": [
+      {
+        "audio": "last-light-ferry-story-1",
+        "title": "The Photograph",
+        "transcript": "June was recording a short documentary about a night ferry that the town planned to close. The timetable said the last crossing was at nine, but an unsigned photograph showed a lit ferry leaving at midnight. She found the same spot by the river and waited. At midnight a light flashed twice from the opposite bank, and an empty ferry pulled away. June lifted her recorder. Before she could speak, someone behind her said, Please don't put that online yet.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why did June wait by the river?",
+            "options": [
+              "She wanted to test her recorder.",
+              "A photograph hinted at a crossing after the scheduled last trip.",
+              "She had missed the last scheduled ferry."
+            ],
+            "answer": 1,
+            "explanation": "Фото показывало паром в полночь, хотя расписание заканчивалось в девять.",
+            "evidence": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "What happened just before the ferry moved?",
+            "options": [
+              "A light flashed twice.",
+              "Someone rang a bell.",
+              "The street lights went out."
+            ],
+            "answer": 0,
+            "explanation": "Перед отправлением с другого берега дважды мигнул свет.",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "duration": 26
+      },
+      {
+        "audio": "last-light-ferry-story-2",
+        "title": "The Name on the List",
+        "transcript": "The voice belonged to Iris, a retired ferry worker. She said the crossing was a safety check: the crew took the boat out empty to test the lights and radio. The two flashes meant the far landing was clear. June was disappointed until Iris showed her an old passenger list tucked inside a notebook. Her father's name was on it. He had always told June he had travelled to work by train.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What did the flashes mean?",
+            "options": [
+              "The ferry was full.",
+              "The crew needed assistance.",
+              "The far landing was clear."
+            ],
+            "answer": 2,
+            "explanation": "Так команда получала сигнал, что причал на другом берегу свободен.",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "Why did the list surprise June?",
+            "options": [
+              "Her father had said he went to work by train.",
+              "She thought Iris could not read it.",
+              "It only listed the names of ferry workers."
+            ],
+            "answer": 0,
+            "explanation": "Имя отца оказалось в списке пассажиров, хотя он говорил, что ездил поездом.",
+            "evidence": [
+              4,
+              5
+            ]
+          }
+        ],
+        "duration": 23
+      },
+      {
+        "audio": "last-light-ferry-story-3",
+        "title": "What the Numbers Missed",
+        "transcript": "The next morning June played the recording for her father. He said he used to take the train in summer, but relied on the night ferry once the winter timetable changed. Dozens of other hospital staff did the same. The town's report counted only tickets sold at the pier and left out staff passes. June wanted to call the report a lie, but her father said they should first find out whether the missing journeys had been counted somewhere else.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why were some journeys missing from the report?",
+            "options": [
+              "The report left out journeys made with staff passes.",
+              "The crew had lost the winter timetable.",
+              "Hospital staff travelled without paying."
+            ],
+            "answer": 0,
+            "explanation": "В отчёте учли проданные на причале билеты, а поездки по рабочим пропускам пропустили.",
+            "evidence": [
+              3
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "What did her father want June to do before making an accusation?",
+            "options": [
+              "Interview the crew on the ferry.",
+              "Check whether the journeys were recorded somewhere else.",
+              "Destroy the recording."
+            ],
+            "answer": 1,
+            "explanation": "Отец предлагает сначала проверить, не учтены ли поездки в другом месте.",
+            "evidence": [
+              4
+            ]
+          }
+        ],
+        "duration": 25
+      },
+      {
+        "audio": "last-light-ferry-story-4",
+        "title": "One More Winter",
+        "transcript": "June found the missing journeys in the hospital's transport records and asked the council to check them. At the meeting she played a few seconds of the ferry crossing, then let the night staff describe the journey in their own words. The council agreed to keep the service for one more winter and review how many people used it. Outside, Iris asked what June would call the documentary. June said, The Last Light. Then she smiled and crossed out the word last.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What did the council actually agree to?",
+            "options": [
+              "Keep the service permanently.",
+              "Buy a new ferry.",
+              "Keep it for another winter and review usage."
+            ],
+            "answer": 2,
+            "explanation": "Совет продлил работу на одну зиму и согласился заново оценить спрос.",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "type": "Понимание",
+            "text": "Why does June cross out the word last?",
+            "options": [
+              "The crossing will continue, at least for now.",
+              "She has lost the original recording.",
+              "Iris wants a shorter title."
+            ],
+            "answer": 0,
+            "explanation": "Это уже не последняя переправа: паром продолжит ходить как минимум одну зиму.",
+            "evidence": [
+              2,
+              4,
+              5
+            ]
+          }
+        ],
+        "duration": 26
+      }
+    ],
+    "duration": 101
+  },
+  {
     "id": "out-and-about",
     "level": "A1",
     "title": "On the Way",

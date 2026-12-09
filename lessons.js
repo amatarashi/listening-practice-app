@@ -1,5 +1,479 @@
 const lessons = [
   {
+    "id": "one-man-audience",
+    "level": "A1",
+    "title": "An Audience of One",
+    "description": "Нина собирается сыграть концерт, но в зале всего один зритель",
+    "voice": "bf_emma",
+    "speed": 0.71,
+    "parts": [
+      {
+        "audio": "one-man-audience-1",
+        "title": "The Empty Room",
+        "transcript": "Nina has her first piano concert at six. She walks into the hall with her music book. Only one man is there, in a blue coat. He is sitting in the front row. Nina looks at the clock: it is five to six. Then she hears music through a door behind the piano.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What will Nina play?",
+            "options": [
+              "The guitar.",
+              "The piano.",
+              "The violin."
+            ],
+            "answer": 1,
+            "evidence": [
+              0
+            ],
+            "explanation": "У Нины первый концерт на пианино."
+          },
+          {
+            "type": "Понимание",
+            "text": "Where is the man sitting?",
+            "options": [
+              "In the front row.",
+              "By the door.",
+              "At the piano."
+            ],
+            "answer": 0,
+            "evidence": [
+              3
+            ],
+            "explanation": "Мужчина сидит в первом ряду."
+          }
+        ],
+        "duration": 20
+      },
+      {
+        "audio": "one-man-audience-2",
+        "title": "Behind the Door",
+        "transcript": "Nina opens the door and sees ten people with guitars. She sees a sign: Guitar Club, Room One. Her own concert is in Room Two, at the end of the hall. She runs there and opens the door. All the chairs are full. At the front, a woman is playing Nina's song.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Which room is Nina's concert in?",
+            "options": [
+              "Room One.",
+              "Room Three.",
+              "Room Two."
+            ],
+            "answer": 2,
+            "evidence": [
+              2
+            ],
+            "explanation": "Концерт Нины проходит во втором зале."
+          },
+          {
+            "type": "Понимание",
+            "text": "What does Nina hear in Room Two?",
+            "options": [
+              "People playing guitars.",
+              "A woman playing her song.",
+              "A man singing."
+            ],
+            "answer": 1,
+            "evidence": [
+              5
+            ],
+            "explanation": "Женщина у пианино играет ту же мелодию, которую готовила Нина."
+          }
+        ],
+        "duration": 21
+      },
+      {
+        "audio": "one-man-audience-3",
+        "title": "The Second Bench",
+        "transcript": "The woman stops and smiles at Nina. She is Nina's piano teacher. She says, I am playing the first part, and you are playing the second. There is a second seat by the piano. Nina opens her music book, but a page is missing. The man in the blue coat comes in with a piece of paper.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Who is playing the first part?",
+            "options": [
+              "Nina's teacher.",
+              "The man in the blue coat.",
+              "Nina."
+            ],
+            "answer": 0,
+            "evidence": [
+              1,
+              2
+            ],
+            "explanation": "Первую партию играет преподавательница Нины."
+          },
+          {
+            "type": "Понимание",
+            "text": "What is missing from Nina's music book?",
+            "options": [
+              "The cover.",
+              "A pencil.",
+              "A page."
+            ],
+            "answer": 2,
+            "evidence": [
+              4
+            ],
+            "explanation": "В нотной тетради не хватает одной страницы."
+          }
+        ],
+        "duration": 22
+      },
+      {
+        "audio": "one-man-audience-4",
+        "title": "The Front Row",
+        "transcript": "The man gives Nina the page. He found it on the chair in Room One. Nina sits next to her teacher and they start again. The song sounds different with two people playing, and Nina likes it. After the concert, she sees the man at the door. She gives him a ticket for her next concert, in the front row.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Where did the man find the page?",
+            "options": [
+              "Under the piano.",
+              "On a chair in Room One.",
+              "By the front door."
+            ],
+            "answer": 1,
+            "evidence": [
+              1
+            ],
+            "explanation": "Страница осталась на стуле в первом зале."
+          },
+          {
+            "type": "Понимание",
+            "text": "What does Nina give the man?",
+            "options": [
+              "A music book.",
+              "A blue coat.",
+              "A ticket."
+            ],
+            "answer": 2,
+            "evidence": [
+              5
+            ],
+            "explanation": "Нина дарит ему билет на следующий концерт."
+          }
+        ],
+        "duration": 22
+      }
+    ],
+    "cover": "piano-stage",
+    "duration": 85
+  },
+  {
+    "id": "garden-after-dark",
+    "level": "A2",
+    "title": "The Garden After Dark",
+    "description": "Пропадающие растения и неожиданный ночной посетитель",
+    "voice": "bf_alice",
+    "speed": 0.79,
+    "parts": [
+      {
+        "audio": "garden-after-dark-1",
+        "title": "Six Empty Pots",
+        "transcript": "Amir was looking after the little garden behind his building while his neighbour was away. On Monday morning, six pots were empty, although the plants had been there the night before. Nothing else was missing. He took a photo of the empty pots and went back upstairs. That evening he heard the garden gate open, but the light outside was broken.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What was missing on Monday?",
+            "options": [
+              "The garden gate.",
+              "Six plants.",
+              "His neighbour's keys."
+            ],
+            "answer": 1,
+            "evidence": [
+              1,
+              2
+            ],
+            "explanation": "Шесть горшков опустели, а остальные вещи были на месте."
+          },
+          {
+            "type": "Понимание",
+            "text": "Why was it hard to see who opened the gate?",
+            "options": [
+              "It was raining heavily.",
+              "The plants blocked the door.",
+              "The outside light was broken."
+            ],
+            "answer": 2,
+            "evidence": [
+              4
+            ],
+            "explanation": "Уличный светильник не работал."
+          }
+        ],
+        "duration": 24
+      },
+      {
+        "audio": "garden-after-dark-2",
+        "title": "A Trail of Soil",
+        "transcript": "Amir took a torch and went downstairs. Nobody was outside, but he found a line of soil leading from the pots to the gate. On the pavement, the trail ended next to a folding shopping trolley. A label on the trolley said Flat Five. Amir knew Flat Five had been empty for weeks, so he was surprised when someone knocked on its door.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Where did the trail of soil end?",
+            "options": [
+              "Next to a shopping trolley.",
+              "On the stairs.",
+              "Inside the garden shed."
+            ],
+            "answer": 0,
+            "evidence": [
+              2
+            ],
+            "explanation": "След оборвался рядом со складной тележкой."
+          },
+          {
+            "type": "Понимание",
+            "text": "Why did the label surprise Amir?",
+            "options": [
+              "It was written in his handwriting.",
+              "Flat Five had been empty for weeks.",
+              "The label had his name on it."
+            ],
+            "answer": 1,
+            "evidence": [
+              3,
+              4
+            ],
+            "explanation": "В квартире номер пять уже несколько недель никто не жил."
+          }
+        ],
+        "duration": 24
+      },
+      {
+        "audio": "garden-after-dark-3",
+        "title": "A Key for the Roof",
+        "transcript": "The man at the door was waiting for his daughter, who was moving into Flat Five the next day. He said the trolley belonged to her, but he had only brought it downstairs that evening. Before he left, he gave Amir a small key that he had found beside the gate. The key had a red label: Roof. Amir remembered the wind warning from Sunday night and decided to go up.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why was the man waiting at Flat Five?",
+            "options": [
+              "He was meeting his daughter.",
+              "He wanted to water the plants.",
+              "He was fixing the light."
+            ],
+            "answer": 0,
+            "evidence": [
+              0
+            ],
+            "explanation": "Мужчина ждал дочь, которая собиралась въехать в квартиру."
+          },
+          {
+            "type": "Понимание",
+            "text": "What had the man found by the gate?",
+            "options": [
+              "A warning sign.",
+              "A red pot.",
+              "A key to the roof."
+            ],
+            "answer": 2,
+            "evidence": [
+              2,
+              3
+            ],
+            "explanation": "На найденном ключе была красная бирка с надписью Roof."
+          }
+        ],
+        "duration": 24
+      },
+      {
+        "audio": "garden-after-dark-4",
+        "title": "The Other Garden",
+        "transcript": "On the roof, Amir found the six plants in a sheltered corner. The building caretaker had moved them out of the wind on Sunday night. He had left the empty pots downstairs because they were too heavy to carry. Amir realised the soil trail had probably come from his own shoes when he took the photo. He sent his neighbour a new picture, this time of six plants and a very good view.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why did the caretaker move the plants?",
+            "options": [
+              "He wanted to sell them.",
+              "He was making room for the trolley.",
+              "He wanted to protect them from the wind."
+            ],
+            "answer": 2,
+            "evidence": [
+              1
+            ],
+            "explanation": "Смотритель перенёс растения туда, где их не повредит ветер."
+          },
+          {
+            "type": "Понимание",
+            "text": "What probably made the trail of soil?",
+            "options": [
+              "Amir's shoes.",
+              "The shopping trolley.",
+              "The wind."
+            ],
+            "answer": 0,
+            "evidence": [
+              3
+            ],
+            "explanation": "Амир понял, что, скорее всего, сам оставил след."
+          }
+        ],
+        "duration": 26
+      }
+    ],
+    "cover": "courtyard-night",
+    "duration": 98
+  },
+  {
+    "id": "the-missing-frame",
+    "level": "B1",
+    "title": "The Missing Frame",
+    "description": "У Лины есть снимок для конкурса, но один кадр меняет его смысл",
+    "voice": "af_sarah",
+    "speed": 0.91,
+    "parts": [
+      {
+        "audio": "the-missing-frame-1",
+        "title": "The Perfect Shot",
+        "transcript": "Lina had one evening left to enter a photography competition. Her best shot showed a cyclist stopping in the rain to return a wallet to a stranger. She had already written the caption when a message appeared under the preview she had shared with her class. It said, That isn't what happened. The account had no name, but it had sent her an image taken just seconds before hers.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What did Lina think her photo showed?",
+            "options": [
+              "A cyclist taking a wallet from a stranger.",
+              "A stranger lending someone a bicycle.",
+              "A cyclist returning a wallet."
+            ],
+            "answer": 2,
+            "evidence": [
+              1,
+              2
+            ],
+            "explanation": "Лина считала, что велосипедист возвращает незнакомцу кошелёк."
+          },
+          {
+            "type": "Понимание",
+            "text": "What did the anonymous account send?",
+            "options": [
+              "A photo taken moments before Lina's.",
+              "The rules of the competition.",
+              "A different caption for the same photo."
+            ],
+            "answer": 0,
+            "evidence": [
+              4
+            ],
+            "explanation": "Аккаунт прислал фотографию, сделанную за несколько секунд до её кадра."
+          }
+        ],
+        "duration": 22
+      },
+      {
+        "audio": "the-missing-frame-2",
+        "title": "The Cropped Corner",
+        "transcript": "The new image showed the cyclist holding the wallet before he reached the stranger. Lina was ready to change her caption to say he had dropped it himself, until she noticed a second hand at the edge of the frame. The picture had been cropped. She asked for the original. The person replied that they would show it to her only if she met them at the bus shelter where both photos had been taken.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What stopped Lina from writing a new caption immediately?",
+            "options": [
+              "The competition website had closed.",
+              "She noticed a second hand at the edge of the image.",
+              "The cyclist asked her to remove the picture."
+            ],
+            "answer": 1,
+            "evidence": [
+              1
+            ],
+            "explanation": "В краю кадра Лина заметила ещё одну руку, которой не было в её версии событий."
+          },
+          {
+            "type": "Понимание",
+            "text": "What condition did the sender set?",
+            "options": [
+              "Lina had to come to the bus shelter.",
+              "Lina had to pay for the original image.",
+              "Lina had to publish both photos first."
+            ],
+            "answer": 0,
+            "evidence": [
+              4
+            ],
+            "explanation": "Отправитель согласился показать оригинал только при встрече на остановке."
+          }
+        ],
+        "duration": 24
+      },
+      {
+        "audio": "the-missing-frame-3",
+        "title": "The Third Person",
+        "transcript": "At the shelter, Lina met a student named Noor, who had taken the earlier photo. The uncropped version showed a child handing the wallet to the cyclist. The child had found it under the bench, and the cyclist knew who it belonged to. Noor had cropped the preview so the child's face would not be shared. Lina now had the full story, but the entry form allowed only one image and one photographer's name.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why had Noor cropped the image?",
+            "options": [
+              "To make the cyclist look guilty.",
+              "To hide the location of the shelter.",
+              "To avoid sharing the child's face."
+            ],
+            "answer": 2,
+            "evidence": [
+              3
+            ],
+            "explanation": "Нур не хотела, чтобы в общий доступ попало лицо ребёнка."
+          },
+          {
+            "type": "Понимание",
+            "text": "Who originally found the wallet?",
+            "options": [
+              "The child.",
+              "The cyclist.",
+              "The stranger."
+            ],
+            "answer": 0,
+            "evidence": [
+              1,
+              2
+            ],
+            "explanation": "Кошелёк под скамейкой нашёл ребёнок и передал его велосипедисту."
+          }
+        ],
+        "duration": 23
+      },
+      {
+        "audio": "the-missing-frame-4",
+        "title": "A Different Entry",
+        "transcript": "Lina submitted her photo with a new caption that began, This is the second half of a story. She described the child's role without showing or naming them. Underneath, she credited Noor for the observation that had changed her account. Lina did not win the competition. A week later, the school asked whether the two of them would put together a small exhibition about what pictures leave out.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "How did Lina acknowledge Noor's contribution?",
+            "options": [
+              "She submitted Noor's photo under her own name.",
+              "She gave Noor credit in the caption.",
+              "She asked Noor to enter separately."
+            ],
+            "answer": 1,
+            "evidence": [
+              2
+            ],
+            "explanation": "Лина указала вклад Нур под своей фотографией."
+          },
+          {
+            "type": "Понимание",
+            "text": "What opportunity appeared after the competition?",
+            "options": [
+              "A second chance to win the same prize.",
+              "A job writing captions for the judges.",
+              "An invitation to create a joint exhibition."
+            ],
+            "answer": 2,
+            "evidence": [
+              4
+            ],
+            "explanation": "Школа предложила Лине и Нур сделать выставку вместе."
+          }
+        ],
+        "duration": 23
+      }
+    ],
+    "cover": "rain-camera",
+    "duration": 92
+  },
+  {
     "id": "yellow-umbrella-story",
     "level": "A1",
     "title": "The Yellow Umbrella",

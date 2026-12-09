@@ -3,12 +3,27 @@ const levels = {
   A2: { label: 'Базовый', description: 'Причины и детали в знакомых ситуациях' },
   B1: { label: 'Средний', description: 'Истории с продолжением' },
 };
+
 const catalog = Object.fromEntries(Object.keys(levels).map(level => [
-  level,
-  lessons.filter(entry => entry.level === level ||
-    (entry.level === 'A1–A2' && level === (entry.id === 'market-list' ? 'A2' : 'A1'))).map(entry => entry.id),
+  level, lessons.filter(entry => entry.level === level).map(entry => entry.id),
 ]));
-let selectedFormat = '';
+let phraseLevel = '';
+let practiceContext = false;
+
+function completedParts(entry) {
+  if (entry.series) return entry.parts.filter(part => Object.hasOwn(progress.best, part.audio)).length;
+  return Object.hasOwn(progress.best, entry.id) ? entry.parts.length : savedStory(entry)?.scores.length ?? 0;
+}
+
+function isComplete(entry) {
+  return completedParts(entry) === entry.parts.length;
+}
+
+function totalXp() {
+  return Object.values(progress.best).reduce((total, value) =>
+    total + (Number.isSafeInteger(value) && value > 0 ? 10 * value : 0), 0);
+}
+
 
 const screen = document.querySelector('#screen');
 const back = document.querySelector('#back');
@@ -73,7 +88,7 @@ function practiceStreak() {
 
 function dailyId() {
   const group = level && catalog[level] ? catalog[level] :
-    progress.level === 'A1–A2' ? lessons.filter(entry => !entry.parts).map(entry => entry.id) :
+    progress.level === 'A1–A2' ? catalog.A1 :
     catalog[progress.level] ?? catalog.A1;
   return group[todayKey() % group.length];
 }
@@ -99,7 +114,8 @@ function levelOf(id) {
 
 function matchingLessons(query = '') {
   const keyword = query.trim().toLowerCase();
-  return lessons.filter(entry => `${entry.title} ${entry.description} ${levelOf(entry.id)}`.toLowerCase().includes(keyword)).map(entry =>
+  return lessons.filter(entry => [entry.title, entry.description, entry.level, ...entry.parts.map(part => part.title ?? '')]
+    .some(term => term.toLowerCase().includes(keyword))).map(entry =>
     `<button class="row" type="button" data-lesson="${entry.id}"><span class="row-label">
       <strong lang="en">${escapeHtml(entry.title)}</strong><small>${levelOf(entry.id)} · ${escapeHtml(entry.description)}</small>
     </span>${icon('chevron')}</button>`
@@ -118,8 +134,8 @@ function overviewMarkup() {
     ).join('')}</div>
     <h1 class="lesson-title" lang="en">${escapeHtml(lesson.title)}</h1>
     <p class="overview-sub">${escapeHtml(lesson.description)}</p>
-    <img class="overview-cover" src="assets/ralina-library.webp" alt="">
-    <p class="overview-intro"><strong class="lesson-duration">${formatLabels[formatOf(lesson)]} · ${time(lesson.duration)}</strong>
+    ${cover(lesson, 'overview-cover')}
+    <p class="overview-intro"><strong class="lesson-duration">История по частям · ${time(lesson.duration)}</strong>
       ${count ? 'Слушай историю по частям. После каждого фрагмента ответь на вопросы.' : 'Прослушай запись и ответь на вопросы по её содержанию.'}</p>
     <div class="overview-links">
       <button type="button" data-action="practice">${icon('headphones')}<span><strong>Аудиозапись</strong><small>Воспроизвести или переслушать</small></span>${icon('chevron')}</button>
@@ -130,17 +146,11 @@ function overviewMarkup() {
   </section>`;
 }
 
-function progressMarkup() {
-  const groups = Object.entries(catalog).map(([id, entries]) => {
-    const complete = entries.filter(key => Object.hasOwn(progress.best, key)).length;
-    return row(id, `Пройдено ${complete} из ${entries.length} уроков`, `data-level="${id}"`, id);
-  }).join('');
-  const xp = Object.values(progress.best).reduce((total, value) => total + (Number.isSafeInteger(value) && value > 0 ? value * 10 : 0), 0);
-  return `<h1>Прогресс</h1><p class="lead">Набрано ${xp} XP · Дней подряд: ${practiceStreak()}</p><div class="stack">${groups}</div>`;
-}
+
 
 function startPractice() {
   if (lesson) {
+    level = lesson.level;
     go(roundChecked ? 'review' : 'questions');
   } else {
     const id = resumeStory()?.id ?? dailyId();
@@ -162,7 +172,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function cover(entry) {
+function cover(entry, className = 'cover') {
   const sources = {
     'morning-train': 'ralina-train.webp',
     'library-card': 'ralina-library.webp',
@@ -171,7 +181,7 @@ function cover(entry) {
     'bike-commute-story': 'ralina-bike.webp',
     'community-garden-story': 'ralina-garden.webp',
   };
-  return `<img class="cover" src="assets/${entry.cover ? `ralina-${entry.cover}.webp` : sources[entry.id]}" alt="">`;
+  return `<img class="${className}" src="assets/${entry.cover ? `ralina-${entry.cover}.webp` : sources[entry.id]}" alt="">`;
 }
 
 function row(title, description, attrs, badge) {
@@ -230,102 +240,117 @@ function syncPlayer() {
 }
 
 
-const formatLabels = { message: 'Сообщение', announcement: 'Объявление', situation: 'Бытовая ситуация', story: 'История по частям' };
-
 const phraseCards = [
-  ['take away', 'с собой', 'We bought two coffees to take away.', 'quiet-table'],
-  ['swap shifts', 'поменяться сменами', 'Thanks for offering to swap shifts with me.', 'swap-shift'],
-  ['put aside', 'отложить, придержать', 'Imani asked the shop to put the part aside until four.', 'repair-cafe-visit'],
-  ['sign up', 'записаться', 'They signed up for a repair café at their local library.', 'repair-cafe-visit'],
+  [
+    "out-and-about",
+    "be late",
+    "опаздывать",
+    "I'll be ten minutes late."
+  ],
+  [
+    "out-and-about",
+    "get on the bus",
+    "сесть в автобус",
+    "I take my ticket from the front pocket and get on the bus."
+  ],
+  [
+    "around-town",
+    "pay by card",
+    "платить картой",
+    "Can I pay by card, please?"
+  ],
+  [
+    "around-town",
+    "be due",
+    "подлежать возврату к сроку",
+    "It's Tuesday and my book is due today."
+  ],
+  [
+    "weekend-plans",
+    "catch the last bus",
+    "успеть на последний автобус",
+    "My friend wanted to catch the last bus, so we skipped our usual trip to the café and went straight to the bus stop."
+  ],
+  [
+    "weekend-plans",
+    "too slippery",
+    "слишком скользкий",
+    "We took the longer route because the short one was too slippery."
+  ],
+  [
+    "making-it-work",
+    "take away",
+    "с собой",
+    "First, we bought two coffees to take away."
+  ],
+  [
+    "making-it-work",
+    "swap shifts",
+    "поменяться сменами",
+    "Thanks for offering to swap shifts with me this Sunday."
+  ],
+  [
+    "rainy-picnic-story",
+    "set off",
+    "отправиться в путь",
+    "Maya asked everyone to wait for a message before setting off."
+  ],
+  [
+    "bike-commute-story",
+    "a shortcut",
+    "срезать путь",
+    "He had been going around the whole building without realising there was a shortcut."
+  ],
+  [
+    "community-garden-story",
+    "end up",
+    "в итоге сделать что-то",
+    "Elena ended up staying for nearly an hour."
+  ],
+  [
+    "repair-cafe-visit",
+    "put aside",
+    "отложить, придержать",
+    "Imani asked the shop to put the part aside until four."
+  ],
+  [
+    "repair-cafe-visit",
+    "sign up",
+    "записаться",
+    "Nora and her friend Imani signed up for a repair café at their local library."
+  ]
 ];
 
-function moduleLink(title, detail, action, shape, variant = '') {
-  return `<button class="module-link ${variant}" type="button" data-action="${action}">
-    <span class="module-icon">${icon(shape)}</span>
-    <span><strong>${title}</strong><small>${detail}</small></span>${icon('chevron')}
-  </button>`;
+function phrasesMarkup(){
+  const examples = phraseCards.filter(([id]) => !phraseLevel || levelOf(id) === phraseLevel).map(([id, phrase, translation, example]) => {
+    const source = lessons.find(entry => entry.id === id);
+    return `<details class="word-card" data-phrase="${escapeHtml(`${phrase} ${translation} ${example}`.toLowerCase())}">
+      <summary><span lang="en">${escapeHtml(phrase)}</span><small>${source.level}</small></summary>
+      <p>${escapeHtml(translation)}</p><p lang="en">${escapeHtml(example)}</p>
+      <p class="phrase-source" lang="en">${escapeHtml(source.title)}</p></details>`;
+  }).join('');
+  return `<h1>Фразы из записей</h1><p class="lead">Английские фразы с переводом и примерами из аудио.</p>
+    <div class="format-switch" aria-label="Уровень фраз">${['', ...Object.keys(levels)].map(id =>
+      `<button type="button" data-phrase-level="${id}" aria-pressed="${phraseLevel === id}">${id || 'Все уровни'}</button>`,
+    ).join('')}</div>
+    <label class="search-field">${icon('search')}<input id="phrase-search" type="search" placeholder="Найти фразу или перевод" aria-label="Поиск фраз"></label>
+    <div class="phrase-list">${examples}</div><p id="no-phrases" hidden>По этому запросу фраз нет.</p>`;
 }
 
-function lessonLink(id) {
-  const entry = lessons.find(item => item.id === id);
-  return `<button class="text-link" type="button" data-lesson="${id}">
-    <span lang="en">${escapeHtml(entry.title)}</span>${icon('arrow')}
-  </button>`;
-}
-
-function materialsMarkup() {
-  const examples = phraseCards.map(([phrase, translation, example, id]) => `<details class="word-card">
-    <summary lang="en">${escapeHtml(phrase)}</summary>
-    <p>${escapeHtml(translation)}</p><p lang="en">${escapeHtml(example)}</p>${lessonLink(id)}
-  </details>`).join('');
-  return `<h1>Материалы</h1>
-    <div class="editorial-stack">
-      <article class="editorial-card editorial-cover editorial-dark">
-        <p class="editorial-rubric">Новые уроки · B1</p>
-        <h2 lang="en">A Visit to the Repair Café</h2>
-        <p>Шесть частей о том, как волонтёры помогли починить старую лампу.</p>
-        ${lessonLink('repair-cafe-visit')}
-      </article>
-      <article class="editorial-card">
-        <p class="editorial-rubric">Короткий гид</p><h2>Как слушать в два прохода</h2>
-        <ol><li>Сначала определи, кто говорит и о чём.</li>
-          <li>Включи запись ещё раз и проверь детали, которые нужны для ответа.</li>
-          <li>Сверь ответы и прочитай транскрипт. Переслушай фразу, которую было трудно разобрать.</li></ol>
-        ${lessonLink('blue-bag')}
-      </article>
-      <article class="editorial-card">
-        <p class="editorial-rubric">Лексика · A2–B1</p><h2>Фразы из записей</h2>
-        <p>Нажми на фразу, чтобы увидеть перевод и пример из урока.</p>
-        <div class="word-grid">${examples}</div>
-      </article>
-      <article class="editorial-card editorial-digest">
-        <p class="editorial-rubric">Подборка</p><h2>Три урока для практики</h2>
-        <div class="digest-items">
-          <div><small>A1 · Заказ</small>${lessonLink('cafe-order')}</div>
-          <div><small>A2 · Объявление</small>${lessonLink('film-change')}</div>
-          <div><small>B1 · История</small>${lessonLink('repair-cafe-visit')}</div>
-        </div>
-      </article>
-      <article class="editorial-card editorial-dark">
-        <p class="editorial-rubric">Практика вслух</p><h2>Перескажи одну часть</h2>
-        <p>Ответь вслух в двух фразах.</p>
-        <p lang="en">What happened? What did the speaker do next?</p>
-        ${lessonLink('rainy-picnic-story')}
-      </article>
-    </div>`;
+function updatePhrases(query) {
+  const keyword = query.trim().toLowerCase();
+  const cards = [...screen.querySelectorAll('[data-phrase]')];
+  for (const card of cards) card.hidden = !card.dataset.phrase.includes(keyword);
+  screen.querySelector('#no-phrases').hidden = cards.some(card => !card.hidden);
 }
 
 function levelCards() {
   return Object.entries(levels).map(([id, info]) =>
-    row(id, info.description, `data-level="${id}"`, id),
+    row(id, `${info.description} · ${lessons.filter(entry => entry.level === id && isComplete(entry)).length} из ${catalog[id].length} пройдено`, `data-level="${id}"`, id),
   ).join('');
 }
 
-function formatOf(entry) {
-  return entry.parts ? 'story' : entry.format ?? 'situation';
-}
 
-function countLabel(count) {
-  return count === 1 ? 'тренировка' : count >= 2 && count <= 4 ? 'тренировки' : 'тренировок';
-}
-
-function formatMarkup() {
-  const format = selectedFormat;
-  const groups = format ? [[format, formatLabels[format]]] : Object.entries(formatLabels);
-  return `<h1>Форматы</h1><p class="lead">Выбери тип записи</p>
-    <div class="format-switch" aria-label="Тип записи">
-      <button type="button" data-format="" aria-pressed="${!format}">Все</button>
-      ${Object.entries(formatLabels).map(([id, label]) => `<button type="button" data-format="${id}" aria-pressed="${format === id}">${label}</button>`).join('')}
-    </div>
-    ${groups.map(([id, label]) => {
-      const entries = lessons.filter(entry => formatOf(entry) === id);
-      return `<section class="format-group"><h2 class="section-head">${label}</h2><div class="stack">
-        ${entries.map(entry => `<button class="row" type="button" data-lesson="${entry.id}">
-          <span class="thumb">${cover(entry)}</span><span class="row-label"><strong lang="en">${escapeHtml(entry.title)}</strong>
-          <small>${levelOf(entry.id)} · ${entry.parts ? entry.parts.length + ' частей' : escapeHtml(entry.description)}</small></span>${icon('chevron')}</button>`).join('')}
-      </div></section>`;
-    }).join('')}`;
-}
 
 function introMarkup() {
   return `<section class="entry-cover">
@@ -341,18 +366,18 @@ function introMarkup() {
 function homeMarkup() {
   const resume = resumeStory();
   const story = lessons.find(entry => entry.id === resume?.id);
-  const isComplete = entry => Object.hasOwn(progress.best, entry.id);
-  const featured = story ?? lessons.find(entry => !isComplete(entry)) ?? lessons[0];
+  const preferred = catalog[progress.level] ?? catalog.A1;
+  const featured = story ?? lessons.find(entry => preferred.includes(entry.id) && !isComplete(entry)) ?? lessons.find(entry => entry.id === preferred[0]);
   const featuredLevel = levelOf(featured.id);
   const complete = lessons.filter(isComplete).length;
   const percent = Math.round(100 * complete / lessons.length);
   const detail = story
-    ? `B1 · Часть ${resume.index + 1} из ${story.parts.length}`
-    : `${featuredLevel} · ${complete === 0 ? 'Первый урок' : complete < lessons.length ? 'Следующий урок' : 'Повторение'}`;
+    ? `${story.level} · Часть ${resume.index + 1} из ${story.parts.length}`
+    : `${featuredLevel} · ${complete === 0 ? 'Первый урок' : !isComplete(featured) ? 'Следующая история' : 'Повторение'}`;
   return `<h1 class="home-title">Аудирование</h1>
     <div class="progress-card">
       <span class="completion-ring" style="--completion:${percent}%" aria-hidden="true"><span>${percent}%</span></span>
-      <span><strong>Твой прогресс</strong><small>Пройдено ${complete} из ${lessons.length} уроков</small></span>
+      <span><strong>Твой прогресс</strong><small>Пройдено ${complete} из ${lessons.length} историй</small><small>${totalXp()} XP · Дней подряд: ${practiceStreak()}</small></span>
     </div>
     <h2 class="section-head">Текущий урок</h2>
     <button class="hero" type="button" data-action="${story ? 'resume' : 'featured'}" data-feature="${featured.id}" data-feature-level="${featuredLevel}">
@@ -365,36 +390,30 @@ function homeMarkup() {
     </button>
     <button class="row daily-row" type="button" data-action="daily"><span class="row-label"><strong>Задание дня</strong><small lang="en">${escapeHtml(lessons.find(entry => entry.id === dailyId()).title)}</small></span>${icon('chevron')}</button>
     <h2 class="section-head">Выбери уровень</h2>
-    <div class="stack level-list">${levelCards()}</div>
-    <h2 class="section-head">Модули</h2>
-    <div class="module-grid">${moduleLink('Форматы', 'Сообщения, ситуации и истории', 'formats', 'headphones')}
-      ${moduleLink('Материалы', 'Гиды, фразы и подборки', 'materials', 'book', 'module-wine')}</div>`;
+    <div class="stack level-list">${levelCards()}</div>`;
 }
 
 function catalogMarkup() {
-  const entries = catalog[level].map(id => lessons.find(entry => entry.id === id));
-  const [first, ...others] = entries;
-  const entryText = entry => {
-    const resume = resumeStory();
-    const description = resume?.id === entry.id
-      ? `Продолжить с части ${resume.index + 1} из ${entry.parts.length}`
-      : entry.parts ? `${entry.description} · ${entry.parts.length} частей` : entry.description;
-    return `<span class="row-label"><strong lang="en">${escapeHtml(entry.title)}</strong>
-      <small>${escapeHtml(description)} · ${formatLabels[formatOf(entry)]}</small></span><span class="arrow" aria-hidden="true">›</span>`;
-  };
-  return `<p class="kicker">${level} · ${entries.length} ${countLabel(entries.length)}</p>
-    <h1>${levels[level].label}</h1><p class="lead">${levels[level].description}</p>
-    <button class="catalog-feature" type="button" data-lesson="${first.id}">
-      ${cover(first)}<span class="row">${entryText(first)}</span>
-    </button>
-    <div class="stack">${others.map(entry => `<button class="row" type="button" data-lesson="${entry.id}">
-      <span class="thumb">${cover(entry)}</span>${entryText(entry)}</button>`).join('')}</div>`;
+  const entries = lessons.filter(entry => entry.level === level);
+  return `<p class="kicker">${level}</p><h1>${levels[level].label}</h1>
+    <p class="lead">Выбери историю. В каждой несколько записей с вопросами.</p>
+    <div class="stack story-list">${entries.map(entry => {
+      const completed = isComplete(entry);
+      const done = completedParts(entry);
+      const state = completed ? 'Пройдено' : done ? `В процессе · ${done} из ${entry.parts.length}` : `Не начато · ${entry.parts.length} частей`;
+      return `<button class="catalog-feature" type="button" data-lesson="${entry.id}">
+        ${cover(entry)}<span class="row"><span class="row-label">
+        <small class="story-state">${state} · ${time(entry.duration)}</small>
+        <strong lang="en">${escapeHtml(entry.title)}</strong><small>${escapeHtml(entry.description)}</small>
+        </span><span class="arrow" aria-hidden="true">›</span></span></button>`;
+    }).join('')}</div>`;
 }
 
 function partHeading() {
   const count = lesson.parts?.length;
   return `<p class="kicker">Аудирование · ${level}${count ? ` · Часть ${partIndex + 1} из ${count}` : ''}</p>
     <h1 class="lesson-title" lang="en">${escapeHtml(lesson.title)}</h1>
+    ${currentPart().title ? `<p class="part-title" lang="en">${escapeHtml(currentPart().title)}</p>` : ''}
     ${count ? `<div class="segments" aria-hidden="true">${Array.from({ length: count }, (_, n) =>
       `<span class="${n <= partIndex ? 'covered' : ''}"></span>`,
     ).join('')}</div>` : ''}`;
@@ -412,6 +431,17 @@ function questionsMarkup() {
     <p class="answer-count" aria-live="polite"></p><button class="primary" type="submit" disabled>Проверить</button></div></form>`;
 }
 
+function transcriptMarkup(part) {
+  const sentences = part.transcript.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [part.transcript];
+  return `<details><summary>Транскрипт</summary>
+    <p class="evidence-help">Выделены фразы с ответами. Цифры соответствуют номерам вопросов.</p>
+    <p lang="en">${sentences.map((sentence, index) => {
+      const questions = part.questions.flatMap((question, i) => question.evidence.includes(index) ? [i + 1] : []);
+      if (!questions.length) return escapeHtml(sentence);
+      return `${sentence.match(/^\s*/)[0]}<mark class="transcript-evidence">${escapeHtml(sentence.trimStart())}</mark><sup aria-label="Вопросы ${questions.join(', ')}">${questions.join(', ')}</sup>`;
+    }).join('')}</p></details>`;
+}
+
 function reviewMarkup() {
   const part = currentPart();
   const items = part.questions.map((question, index) => {
@@ -424,8 +454,7 @@ function reviewMarkup() {
       <p>${escapeHtml(question.explanation)}</p></article>`;
   }).join('');
   return `<h2 tabindex="-1">Результат · ${score} из ${part.questions.length}</h2>
-    <div class="stack" style="margin-top: 12px">${items}<details><summary>Транскрипт</summary>
-    <p lang="en">${escapeHtml(part.transcript)}</p></details></div>
+    <div class="stack" style="margin-top: 12px">${items}${transcriptMarkup(part)}</div>
     <div class="actions">${button(lesson.parts && partIndex + 1 < lesson.parts.length
       ? 'Следующая часть' : 'Завершить тренировку', 'next')}</div>`;
 }
@@ -436,7 +465,7 @@ function render(focus = true) {
   if (atEntry) telegram?.BackButton?.hide();
   else telegram?.BackButton?.show();
   document.querySelector('.shell').dataset.page = page;
-  const active = { home: 'home', levels: 'levels', search: 'levels', catalog: 'levels', overview: 'levels', materials: 'levels', formats: 'levels', questions: 'practice', review: 'practice', done: 'practice', progress: 'progress' }[page];
+  const active = page === 'phrases' ? 'phrases' : page !== 'home' && practiceContext ? 'practice' : 'home';
   for (const tab of document.querySelectorAll('.bottom-nav button')) {
     if (tab.dataset.nav === active) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
@@ -446,17 +475,12 @@ function render(focus = true) {
     case 'home': screen.innerHTML = homeMarkup(); break;
     case 'catalog': screen.innerHTML = catalogMarkup(); break;
     case 'overview': screen.innerHTML = overviewMarkup(); break;
-    case 'formats': screen.innerHTML = formatMarkup(); break;
-    case 'materials': screen.innerHTML = materialsMarkup(); break;
+    case 'phrases': screen.innerHTML = phrasesMarkup(); break;
     case 'search':
       screen.innerHTML = '<h1>Уроки</h1><label class="search-field">' + icon('search') + '<input id="lesson-search" type="search" placeholder="Название или уровень" aria-label="Поиск уроков"></label><div class="stack" id="search-results">' + matchingLessons() + '</div>';
       break;
-    case 'levels':
-      screen.innerHTML = '<h1>Уроки</h1><div class="stack level-picker">' + levelCards() + '</div><h2 class="section-head">Модули</h2><div class="module-grid">' +
-        moduleLink('Форматы', 'Выбрать тип записи', 'formats', 'headphones') +
-        moduleLink('Материалы', 'Лексика и учебные подборки', 'materials', 'book', 'module-wine') + '</div>';
-      break;
-    case 'progress': screen.innerHTML = progressMarkup(); break;
+    case 'levels': screen.innerHTML = '<h1>Уровни</h1><div class="stack level-picker">' + levelCards() + '</div>'; break;
+
     case 'questions':
       screen.innerHTML = partHeading() + `<div class="audio-card">${cover(lesson)}${player()}</div>` + questionsMarkup();
       break;
@@ -487,6 +511,7 @@ function enableCheck() {
 
 function go(target) {
   if (!['questions', 'review'].includes(target)) audio.pause();
+  if (target === 'home') practiceContext = false;
   page = target;
   render();
 }
@@ -496,7 +521,7 @@ function loadPart(index, target = 'overview') {
   picks = {};
   roundChecked = false;
   playingError = '';
-  audio.src = `assets/audio/${currentPart().audio ?? lesson.id}.mp3`;
+  audio.src = `assets/audio/${currentPart().audio}${lesson.audioVersion ? '-v' + lesson.audioVersion : ''}.mp3`;
   go(target);
 }
 
@@ -509,17 +534,23 @@ function openLesson(id, daily = false, target = 'overview') {
   progress.level = level;
   const saved = savedStory(entry);
   roundScores = saved ? [...saved.scores] : [];
+  if (entry.series && !saved && !isComplete(entry)) {
+    for (const part of entry.parts) {
+      if (!Object.hasOwn(progress.best, part.audio)) break;
+      roundScores.push(progress.best[part.audio]);
+    }
+  }
   dailyDate = daily ? todayKey() : saved?.day ?? null;
   if (entry.parts) {
     progress.activeStory = id;
-    progress.stories[id] ??= { scores: [], day: dailyDate };
+    if (!saved) progress.stories[id] = { scores: [...roundScores], day: dailyDate };
   }
   save();
   loadPart(roundScores.length, target);
 }
 
 back.addEventListener('click', () => {
-  const previous = { levels: 'home', search: 'levels', progress: 'home', materials: 'levels', formats: 'levels', catalog: 'levels', overview: 'catalog', questions: 'overview', review: 'catalog', done: 'catalog' };
+  const previous = { levels: 'home', search: 'home', phrases: 'home', catalog: 'home', overview: 'catalog', questions: 'overview', review: 'overview', done: 'catalog' };
   if (previous[page]) go(previous[page]);
 });
 document.querySelector('#home').addEventListener('click', () => go('home'));
@@ -527,12 +558,16 @@ document.querySelector('#home').addEventListener('click', () => go('home'));
 screen.addEventListener('click', async event => {
   const control = event.target.closest('button');
   if (!control) return;
-  if (Object.hasOwn(control.dataset, 'format')) {
-    selectedFormat = control.dataset.format;
+  if (Object.hasOwn(control.dataset, 'phraseLevel')) {
+    const query = screen.querySelector('#phrase-search').value;
+    phraseLevel = control.dataset.phraseLevel;
     render(false);
-    screen.querySelector('.format-switch button[aria-pressed="true"]').focus({ preventScroll: true });
+    screen.querySelector('#phrase-search').value = query;
+    updatePhrases(query);
+    screen.querySelector('[data-phrase-level][aria-pressed="true"]').focus({ preventScroll: true });
     return;
   }
+
   if (control.dataset.level) {
     level = control.dataset.level;
     progress = loadProgress(progress);
@@ -566,8 +601,6 @@ screen.addEventListener('click', async event => {
       go('home');
       break;
     case 'catalog': go('catalog'); break;
-    case 'materials': go('materials'); break;
-    case 'formats': go('formats'); break;
     case 'practice': startPractice(); break;
     case 'open-questions':
       startPractice();
@@ -588,6 +621,7 @@ screen.addEventListener('click', async event => {
 });
 
 screen.addEventListener('input', event => {
+  if (event.target.id === 'phrase-search') updatePhrases(event.target.value);
   if (event.target.id === 'lesson-search') {
     document.querySelector('#search-results').innerHTML = matchingLessons(event.target.value);
   }
@@ -610,6 +644,10 @@ screen.addEventListener('submit', event => {
   progress = loadProgress(progress);
   const completed = !lesson.parts || partIndex + 1 === lesson.parts.length;
   roundScores[partIndex] = score;
+  if (lesson.series) {
+    const clipId = currentPart().audio;
+    progress.best[clipId] = Math.max(progress.best[clipId] ?? 0, score);
+  }
   if (lesson.parts && !completed) {
     const latest = savedStory(lesson);
     if (!latest || latest.scores.length <= roundScores.length) {
@@ -619,7 +657,7 @@ screen.addEventListener('submit', event => {
   }
   if (completed) {
     const total = roundScores.reduce((sum, item) => sum + item, 0);
-    progress.best[lesson.id] = Math.max(progress.best[lesson.id] ?? 0, total);
+    if (!lesson.series) progress.best[lesson.id] = Math.max(progress.best[lesson.id] ?? 0, total);
     if (lesson.parts) delete progress.stories[lesson.id];
     const today = todayKey();
     if (!progress.days.includes(today)) progress.days.push(today);
@@ -649,17 +687,21 @@ document.querySelector('#search').addEventListener('click', () => {
 });
 const tabs = [
   ['home', 'home', 'Главная'],
-  ['levels', 'book', 'Уроки'],
   ['practice', 'headphones', 'Практика'],
-  ['progress', 'layers', 'Прогресс'],
+  ['phrases', 'book', 'Фразы'],
 ];
+
 const nav = document.querySelector('.bottom-nav');
 nav.innerHTML = tabs.map(([id, shape, label]) => '<button type="button" data-nav="' + id + '">' + icon(shape) + '<span>' + label + '</span></button>').join('');
 nav.addEventListener('click', event => {
   const tab = event.target.closest('button');
   if (!tab) return;
   if (tab.dataset.nav === 'practice') {
-    if (page !== 'review' && page !== 'done') startPractice();
+    practiceContext = true;
+    if (['levels', 'catalog', 'overview', 'questions', 'review', 'done'].includes(page)) render(false);
+    else if (lesson || resumeStory()) startPractice();
+    else if (catalog[progress.level]) { level = progress.level; go('catalog'); }
+    else go('levels');
   } else go(tab.dataset.nav);
 });
 function connectTelegram() {
@@ -675,7 +717,7 @@ document.querySelector('#telegram-sdk').addEventListener('load', connectTelegram
 window.addEventListener('storage', event => {
   if (event.key !== storageKey) return;
   progress = loadProgress(progress);
-  if (['home', 'progress', 'catalog'].includes(page)) render(false);
+  if (['home', 'catalog'].includes(page)) render(false);
 });
 render(false);
 connectTelegram();

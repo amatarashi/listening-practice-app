@@ -1,138 +1,861 @@
 const lessons = [
   {
-    "id": "morning-train",
-    "level": "A1–A2",
-    "title": "The Morning Train",
-    "description": "Утро на станции",
-    "voice": "bf_emma",
-    "speed": 0.72,
-    "transcript": "Hi, I'm Sam. I take the train to work every morning. Today my usual train is late, so I'm waiting at the station. I'll get a cup of tea from the café. Then I'll call my manager and tell her I'll be ten minutes late. I can see the lights of the next train now.",
-    "questions": [
+    "id": "out-and-about",
+    "level": "A1",
+    "title": "On the Way",
+    "description": "Поезд, остановка и планы в дороге",
+    "cover": "train",
+    "series": true,
+    "duration": 72,
+    "parts": [
       {
-        "type": "Главная мысль",
-        "text": "Why is Sam still at the station?",
-        "options": [
-          "His train is late.",
-          "He is meeting a friend.",
-          "He lost his ticket."
-        ],
-        "answer": 0,
-        "explanation": "Поезд Сэма задерживается, поэтому он ждёт на станции."
+        "audio": "morning-train",
+        "title": "The Morning Train",
+        "voice": "bf_emma",
+        "speed": 0.72,
+        "duration": 21,
+        "transcript": "Hi, I'm Sam. I take the train to work every morning. Today my usual train is late, so I'm waiting at the station. I'll get a cup of tea from the café. Then I'll call my manager and tell her I'll be ten minutes late. I can see the lights of the next train now.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "Why is Sam still at the station?",
+            "options": [
+              "His train is late.",
+              "He is meeting a friend.",
+              "He lost his ticket."
+            ],
+            "answer": 0,
+            "explanation": "Поезд Сэма задерживается, поэтому он ждёт на станции.",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "What will Sam buy?",
+            "options": [
+              "A sandwich",
+              "A cup of tea",
+              "A cup of coffee"
+            ],
+            "answer": 1,
+            "explanation": "Сэм говорит, что возьмёт чашку чая в кафе.",
+            "evidence": [
+              3
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "Who will Sam call?",
+            "options": [
+              "His brother",
+              "The station manager",
+              "His manager"
+            ],
+            "answer": 2,
+            "explanation": "Сэм собирается позвонить своему руководителю.",
+            "evidence": [
+              4
+            ]
+          }
+        ]
       },
       {
-        "type": "Деталь",
-        "text": "What will Sam buy?",
-        "options": [
-          "A sandwich",
-          "A cup of tea",
-          "A cup of coffee"
-        ],
-        "answer": 1,
-        "explanation": "Сэм говорит, что возьмёт чашку чая в кафе."
+        "audio": "station-message",
+        "title": "A Message from Work",
+        "voice": "bf_emma",
+        "speed": 0.72,
+        "duration": 16,
+        "transcript": "Hi, Sam. Thanks for your message. Your train is late, so we can start the meeting at ten instead of nine thirty. Please go to room two when you arrive. There is tea on the table. You don't need to buy another cup.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "When will the meeting start?",
+            "options": [
+              "At nine thirty.",
+              "At eleven.",
+              "At ten."
+            ],
+            "answer": 2,
+            "evidence": [
+              1
+            ],
+            "explanation": "В сообщении предлагают начать встречу в десять."
+          },
+          {
+            "type": "Деталь",
+            "text": "Which room should Sam go to?",
+            "options": [
+              "Room one.",
+              "Room ten.",
+              "Room two."
+            ],
+            "answer": 2,
+            "evidence": [
+              2
+            ],
+            "explanation": "В сообщении просят зайти во вторую комнату."
+          }
+        ]
       },
       {
-        "type": "Деталь",
-        "text": "Who will Sam call?",
-        "options": [
-          "His brother",
-          "The station manager",
-          "His manager"
-        ],
-        "answer": 2,
-        "explanation": "Сэм собирается позвонить своему руководителю."
+        "audio": "blue-bag",
+        "title": "The Blue Bag",
+        "voice": "bf_emma",
+        "speed": 0.68,
+        "duration": 18,
+        "transcript": "Hi, Mia. Are you still at the gym? I left my blue bag by the big window. My bus ticket is in the front pocket. Can you bring the bag to the bus stop? The next bus leaves at five. I'll wait next to the green sign.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "What does the speaker need?",
+            "options": [
+              "A lift home",
+              "Her blue bag",
+              "A new ticket"
+            ],
+            "answer": 1,
+            "explanation": "Она просит принести синюю сумку, в которой лежит билет.",
+            "evidence": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "Where will the speaker wait?",
+            "options": [
+              "By the big window",
+              "At the gym door",
+              "Next to the green sign"
+            ],
+            "answer": 2,
+            "explanation": "Она будет ждать рядом с зелёной табличкой на остановке.",
+            "evidence": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "bus-home",
+        "title": "The Bus Home",
+        "voice": "bf_emma",
+        "speed": 0.72,
+        "duration": 17,
+        "transcript": "The bus is here now. Mia has my bag. I take my ticket from the front pocket and get on the bus. Mia walks home because she lives near the gym. I sit by the window. I'll send her a message when I get home.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "How does Mia go home?",
+            "options": [
+              "She takes the bus.",
+              "She walks.",
+              "She rides a bike."
+            ],
+            "answer": 1,
+            "evidence": [
+              3
+            ],
+            "explanation": "Мия идёт домой пешком."
+          },
+          {
+            "type": "Деталь",
+            "text": "Where does the speaker sit?",
+            "options": [
+              "By the door.",
+              "By the window.",
+              "Next to Mia."
+            ],
+            "answer": 1,
+            "evidence": [
+              4
+            ],
+            "explanation": "В автобусе говорящий садится у окна."
+          }
+        ]
       }
-    ],
-    "duration": 21
+    ]
   },
   {
-    "id": "market-list",
-    "level": "A1–A2",
-    "title": "A Saturday Market",
-    "description": "Покупки на рынке",
-    "voice": "bf_alice",
-    "speed": 0.74,
-    "transcript": "On Saturdays, I go to the market with my sister. This week she wants to make an apple cake, so we buy six apples and a bag of flour. We don't buy any eggs because we have some at home. Before we leave, we stop for hot chocolate. We sit down and drink it near the front door.",
-    "questions": [
+    "id": "around-town",
+    "level": "A1",
+    "title": "Around Town",
+    "description": "Кафе, покупки и библиотека",
+    "cover": "library",
+    "series": true,
+    "duration": 110,
+    "parts": [
       {
-        "type": "Главная мысль",
-        "text": "Why do they buy apples?",
-        "options": [
-          "For a picnic",
-          "To make a cake",
-          "To bring to work"
-        ],
-        "answer": 1,
-        "explanation": "Сестра хочет испечь яблочный пирог."
+        "audio": "cafe-order",
+        "title": "At the Café",
+        "voice": "am_adam",
+        "speed": 0.68,
+        "duration": 18,
+        "transcript": "Good morning. I'd like a cheese sandwich and a small tea, please. Is that carrot cake? It looks good, but no cake for me today. I'll sit by the door because my friend will meet me here. Can I pay by card, please?",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "What is the speaker doing?",
+            "options": [
+              "Ordering food and a drink",
+              "Asking for directions",
+              "Buying something for a party"
+            ],
+            "answer": 0,
+            "explanation": "Посетитель заказывает еду и напиток в кафе.",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "What kind of sandwich does he order?",
+            "options": [
+              "Chicken",
+              "Cheese",
+              "Tomato"
+            ],
+            "answer": 1,
+            "explanation": "Он говорит «a cheese sandwich».",
+            "evidence": [
+              1
+            ]
+          }
+        ]
       },
       {
-        "type": "Деталь",
-        "text": "How many apples do they buy?",
-        "options": [
-          "Four",
-          "Eight",
-          "Six"
-        ],
-        "answer": 2,
-        "explanation": "Они покупают шесть яблок."
+        "audio": "cafe-friend",
+        "title": "A Friend at the Café",
+        "voice": "am_adam",
+        "speed": 0.72,
+        "duration": 17,
+        "transcript": "My friend arrives at the café. She has a small bag with a gift for me. I open the bag. It's a yellow cup. I tell her that yellow is my favourite colour. She buys a coffee, and we talk about what to do on Saturday.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What is the gift?",
+            "options": [
+              "A bag of coffee.",
+              "A yellow notebook.",
+              "A yellow cup."
+            ],
+            "answer": 2,
+            "evidence": [
+              3
+            ],
+            "explanation": "В пакете жёлтая чашка."
+          },
+          {
+            "type": "Деталь",
+            "text": "What do they talk about?",
+            "options": [
+              "A yellow bag.",
+              "Coffee prices.",
+              "Saturday plans."
+            ],
+            "answer": 2,
+            "evidence": [
+              5
+            ],
+            "explanation": "Они обсуждают, чем заняться в субботу."
+          }
+        ]
       },
       {
-        "type": "Деталь",
-        "text": "What do they already have at home?",
-        "options": [
-          "Eggs",
-          "Flour",
-          "Hot chocolate"
-        ],
-        "answer": 0,
-        "explanation": "В записи говорится: we have some at home. Речь о яйцах."
+        "audio": "music-class",
+        "title": "After Music Class",
+        "voice": "bf_alice",
+        "speed": 0.68,
+        "duration": 20,
+        "transcript": "Hi, I'm Ella. My music class ends at four today. After class, I'll meet my brother outside the school. We're going to walk to the bookshop together. I want a notebook, and he wants a birthday card for our dad. Then we'll go home for dinner.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "What is Ella talking about?",
+            "options": [
+              "A new music teacher",
+              "Her plans after class",
+              "Her dad's dinner"
+            ],
+            "answer": 1,
+            "explanation": "Элла рассказывает, что будет делать после урока музыки.",
+            "evidence": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "What does Ella want to buy?",
+            "options": [
+              "A birthday card",
+              "A book",
+              "A notebook"
+            ],
+            "answer": 2,
+            "explanation": "Ей нужен блокнот. Открытку хочет купить её брат.",
+            "evidence": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "bookshop",
+        "title": "In the Bookshop",
+        "voice": "bf_alice",
+        "speed": 0.72,
+        "duration": 16,
+        "transcript": "Ella and her brother are in the bookshop. Ella finds a red notebook, but she buys the blue one. Her brother chooses a card with a picture of a dog. They pay at the front of the shop and put their things in one bag.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What colour notebook does Ella buy?",
+            "options": [
+              "Blue.",
+              "Red.",
+              "Green."
+            ],
+            "answer": 0,
+            "evidence": [
+              1
+            ],
+            "explanation": "Элла находит красный блокнот, но покупает синий."
+          },
+          {
+            "type": "Деталь",
+            "text": "What is on the card?",
+            "options": [
+              "A dog.",
+              "A cat.",
+              "A bird."
+            ],
+            "answer": 0,
+            "evidence": [
+              2
+            ],
+            "explanation": "Брат выбирает открытку с собакой."
+          }
+        ]
+      },
+      {
+        "audio": "library-card",
+        "title": "A Library Card",
+        "voice": "am_adam",
+        "speed": 0.72,
+        "duration": 22,
+        "transcript": "Today I'm visiting the new library near my house. To get a card, I need to show my ID. The woman at the desk says I can take five books home. I choose just one today, a book about dogs. I need to bring it back in two weeks. I put the date in my phone so I remember.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "Where is the speaker?",
+            "options": [
+              "At a bookshop",
+              "At school",
+              "At a library"
+            ],
+            "answer": 2,
+            "explanation": "Говорящий пришёл в новую библиотеку рядом с домом.",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "What does the speaker need to show?",
+            "options": [
+              "An ID",
+              "A receipt",
+              "A photo of a dog"
+            ],
+            "answer": 0,
+            "explanation": "Для получения карточки нужно показать удостоверение личности.",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "When is the book due back?",
+            "options": [
+              "In one week",
+              "In two weeks",
+              "In five days"
+            ],
+            "answer": 1,
+            "explanation": "Книгу нужно вернуть через две недели.",
+            "evidence": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "library-return",
+        "title": "Back to the Library",
+        "voice": "am_adam",
+        "speed": 0.72,
+        "duration": 17,
+        "transcript": "It's Tuesday and my book is due today. The library closes at six, but I finish work at seven. There is a box for books outside the library. My friend can put the book in the box for me. I'll give it to her at lunch.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Where can his friend leave the book?",
+            "options": [
+              "At his office.",
+              "In a box outside the library.",
+              "At the library desk."
+            ],
+            "answer": 1,
+            "evidence": [
+              2,
+              3
+            ],
+            "explanation": "У библиотеки есть ящик, куда можно положить книгу."
+          },
+          {
+            "type": "Деталь",
+            "text": "When does the library close?",
+            "options": [
+              "At seven.",
+              "At six.",
+              "At lunchtime."
+            ],
+            "answer": 1,
+            "evidence": [
+              1
+            ],
+            "explanation": "Библиотека закрывается в шесть, а работа заканчивается в семь."
+          }
+        ]
       }
-    ],
-    "duration": 21
+    ]
   },
   {
-    "id": "library-card",
-    "level": "A1–A2",
-    "title": "A Library Card",
-    "description": "Первый визит в библиотеку",
-    "voice": "am_adam",
-    "speed": 0.72,
-    "transcript": "Today I'm visiting the new library near my house. To get a card, I need to show my ID. The woman at the desk says I can take five books home. I choose just one today, a book about dogs. I need to bring it back in two weeks. I put the date in my phone so I remember.",
-    "questions": [
+    "id": "making-it-work",
+    "level": "A2",
+    "title": "Making It Work",
+    "description": "Пирог, презентация и рабочая смена",
+    "cover": "market",
+    "series": true,
+    "duration": 106,
+    "parts": [
       {
-        "type": "Главная мысль",
-        "text": "Where is the speaker?",
-        "options": [
-          "At a bookshop",
-          "At school",
-          "At a library"
-        ],
-        "answer": 2,
-        "explanation": "Говорящий пришёл в новую библиотеку рядом с домом."
+        "audio": "market-list",
+        "title": "A Saturday Market",
+        "voice": "bf_alice",
+        "speed": 0.74,
+        "duration": 21,
+        "transcript": "On Saturdays, I go to the market with my sister. This week she wants to make an apple cake, so we buy six apples and a bag of flour. We don't buy any eggs because we have some at home. Before we leave, we stop for hot chocolate. We sit down and drink it near the front door.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "Why do they buy apples?",
+            "options": [
+              "For a picnic",
+              "To make a cake",
+              "To bring to work"
+            ],
+            "answer": 1,
+            "explanation": "Сестра хочет испечь яблочный пирог.",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "How many apples do they buy?",
+            "options": [
+              "Four",
+              "Eight",
+              "Six"
+            ],
+            "answer": 2,
+            "explanation": "Они покупают шесть яблок.",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "What do they already have at home?",
+            "options": [
+              "Eggs",
+              "Flour",
+              "Hot chocolate"
+            ],
+            "answer": 0,
+            "explanation": "В записи говорится: we have some at home. Речь о яйцах.",
+            "evidence": [
+              2
+            ]
+          }
+        ]
       },
       {
-        "type": "Деталь",
-        "text": "What does the speaker need to show?",
-        "options": [
-          "An ID",
-          "A receipt",
-          "A photo of a dog"
-        ],
-        "answer": 0,
-        "explanation": "Для получения карточки нужно показать удостоверение личности."
+        "audio": "cake-plan",
+        "title": "A Different Cake",
+        "voice": "bf_alice",
+        "speed": 0.83,
+        "duration": 17,
+        "transcript": "When we got home from the market, my sister noticed that there was no butter left. I offered to go back to the market, but she found a recipe that used oil instead. We tried it with the apples we had bought. The cake looked a little different, but everyone asked for a second piece.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why did they use a different recipe?",
+            "options": [
+              "They had no butter.",
+              "They had no apples.",
+              "They wanted to make cookies."
+            ],
+            "answer": 0,
+            "evidence": [
+              0
+            ],
+            "explanation": "Масла не осталось, поэтому они взяли другой рецепт."
+          },
+          {
+            "type": "Деталь",
+            "text": "How did people react to the cake?",
+            "options": [
+              "They asked for more.",
+              "They said it was too sweet.",
+              "They did not try it."
+            ],
+            "answer": 0,
+            "evidence": [
+              3
+            ],
+            "explanation": "Все попросили ещё по кусочку."
+          }
+        ]
       },
       {
-        "type": "Деталь",
-        "text": "When is the book due back?",
-        "options": [
-          "In one week",
-          "In two weeks",
-          "In five days"
-        ],
-        "answer": 1,
-        "explanation": "Книгу нужно вернуть через две недели."
+        "audio": "quiet-table",
+        "title": "A Quieter Table",
+        "voice": "bf_lily",
+        "speed": 0.84,
+        "duration": 18,
+        "transcript": "Lena and I planned to work on our presentation at the café, but a group was playing live music there. We could barely hear each other. First, we bought two coffees to take away. Then we went to the library across the street and found a table upstairs. We finished the slides before the library closed.",
+        "questions": [
+          {
+            "type": "Причина",
+            "text": "Why did they leave the café?",
+            "options": [
+              "It was too loud to work.",
+              "It had already closed.",
+              "Their order took too long."
+            ],
+            "answer": 0,
+            "explanation": "Из-за живой музыки им было трудно слышать друг друга.",
+            "evidence": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "Последовательность",
+            "text": "What did they do before going to the library?",
+            "options": [
+              "They finished their slides.",
+              "They bought two coffees.",
+              "They called a friend."
+            ],
+            "answer": 1,
+            "explanation": "Сначала они взяли кофе с собой, затем перешли в библиотеку.",
+            "evidence": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "slides-message",
+        "title": "Before the Presentation",
+        "voice": "bf_lily",
+        "speed": 0.83,
+        "duration": 17,
+        "transcript": "Lena sent me the slides after dinner. I noticed that one photo was missing, so I asked her to send it again. She couldn't find the original on her phone. Luckily, I'd saved a copy on my laptop. I added it and sent the final version to both of us.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "How did the speaker get the missing photo?",
+            "options": [
+              "Lena took a new one.",
+              "They used a saved copy.",
+              "They looked it up online."
+            ],
+            "answer": 1,
+            "evidence": [
+              3
+            ],
+            "explanation": "Копия фотографии сохранилась на ноутбуке."
+          },
+          {
+            "type": "Деталь",
+            "text": "What did the speaker do last?",
+            "options": [
+              "Asked Lena for the photo.",
+              "Sent the final slides.",
+              "Saved the original photo."
+            ],
+            "answer": 1,
+            "evidence": [
+              4
+            ],
+            "explanation": "В конце говорящий отправляет готовую презентацию."
+          }
+        ]
+      },
+      {
+        "audio": "swap-shift",
+        "title": "The Early Shift",
+        "voice": "bf_alice",
+        "speed": 0.84,
+        "duration": 17,
+        "transcript": "Hey, Alex. Thanks for offering to swap shifts with me this Sunday. I spoke to our manager this morning and she said it was fine. You'll open the shop at nine, and I'll come in at one to close. Please take the spare key from the envelope at the desk on Saturday. The main key is with me.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "What is the speaker confirming?",
+            "options": [
+              "A change in the shop's opening hours",
+              "An appointment with the manager",
+              "An exchange of work shifts"
+            ],
+            "answer": 2,
+            "explanation": "Управляющая согласилась, что коллеги поменяются сменами.",
+            "evidence": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "Where can Alex find the spare key?",
+            "options": [
+              "In an envelope at the desk",
+              "At the main entrance",
+              "In the speaker's bag"
+            ],
+            "answer": 0,
+            "explanation": "Запасной ключ лежит в конверте на стойке.",
+            "evidence": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "shop-opening",
+        "title": "Opening the Shop",
+        "voice": "bf_alice",
+        "speed": 0.83,
+        "duration": 16,
+        "transcript": "Alex got to the shop ten minutes early and found the spare key in the envelope. He couldn't turn it in the lock. A colleague told him to pull the door towards him first. That worked, and Alex had time to put the new signs in the window before the first customer arrived.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "What helped Alex open the door?",
+            "options": [
+              "Turning a different key.",
+              "Pulling it towards him first.",
+              "Asking a customer to push it."
+            ],
+            "answer": 1,
+            "evidence": [
+              2
+            ],
+            "explanation": "Коллега подсказал сначала потянуть дверь на себя."
+          },
+          {
+            "type": "Деталь",
+            "text": "What did Alex do before the first customer arrived?",
+            "options": [
+              "He called the manager.",
+              "He put up the new signs.",
+              "He replaced the lock."
+            ],
+            "answer": 1,
+            "evidence": [
+              3
+            ],
+            "explanation": "Алекс успел поставить новые таблички в витрину."
+          }
+        ]
       }
-    ],
-    "duration": 22
+    ]
+  },
+  {
+    "id": "weekend-plans",
+    "level": "A2",
+    "title": "Change of Plans",
+    "description": "Поход в кино и прогулка после дождя",
+    "cover": "picnic",
+    "series": true,
+    "duration": 68,
+    "parts": [
+      {
+        "audio": "film-change",
+        "title": "A Change of Screen",
+        "voice": "am_adam",
+        "speed": 0.84,
+        "duration": 18,
+        "transcript": "Hello, everyone. If you have tickets for the six fifteen film, please go to screen three instead of screen one. The projector in screen one has stopped working. The film will now start at six thirty, so you have time to get a drink. You can use your original ticket at the new entrance.",
+        "questions": [
+          {
+            "type": "Главная мысль",
+            "text": "What is the announcement mainly about?",
+            "options": [
+              "Buying cinema tickets online",
+              "A new film coming next week",
+              "A change to where and when a film starts"
+            ],
+            "answer": 2,
+            "explanation": "Объявление меняет и зал, и время начала сеанса.",
+            "evidence": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "What should people do with their tickets?",
+            "options": [
+              "Use the same tickets at screen three.",
+              "Get new tickets at the desk.",
+              "Leave them at screen one."
+            ],
+            "answer": 0,
+            "explanation": "Оригинальный билет действует у нового входа.",
+            "evidence": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "film-after",
+        "title": "After the Film",
+        "voice": "am_adam",
+        "speed": 0.83,
+        "duration": 16,
+        "transcript": "We went to the new screen and managed to find two seats at the back. The film started late, as they had announced, but it finished earlier than I expected. My friend wanted to catch the last bus, so we skipped our usual trip to the café and went straight to the bus stop.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why did they skip the café?",
+            "options": [
+              "The café had closed.",
+              "They wanted to watch another film.",
+              "They wanted to catch the last bus."
+            ],
+            "answer": 2,
+            "evidence": [
+              2
+            ],
+            "explanation": "Друг хотел успеть на последний автобус."
+          },
+          {
+            "type": "Деталь",
+            "text": "Where did they sit?",
+            "options": [
+              "By the door.",
+              "In the front row.",
+              "At the back."
+            ],
+            "answer": 2,
+            "evidence": [
+              0
+            ],
+            "explanation": "Им удалось найти два места сзади."
+          }
+        ]
+      },
+      {
+        "audio": "borrow-jacket",
+        "title": "Could I Borrow It?",
+        "voice": "bf_emma",
+        "speed": 0.84,
+        "duration": 18,
+        "transcript": "Hi, Zoe. Could I borrow your waterproof jacket for the school walk on Friday? I was going to buy one, but the shop didn't have my size. I can pick it up after class on Thursday and bring it back on Saturday morning. If you need it yourself, just message me tonight and I'll ask Liv instead.",
+        "questions": [
+          {
+            "type": "Причина",
+            "text": "Why does the speaker want to borrow a jacket?",
+            "options": [
+              "She left hers on a bus.",
+              "The shop did not have her size.",
+              "She needs a different colour."
+            ],
+            "answer": 1,
+            "explanation": "В магазине не было куртки её размера.",
+            "evidence": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "Деталь",
+            "text": "When does she plan to return the jacket?",
+            "options": [
+              "Thursday after class",
+              "Friday evening",
+              "Saturday morning"
+            ],
+            "answer": 2,
+            "explanation": "Она обещает вернуть куртку в субботу утром.",
+            "evidence": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "audio": "walk-weather",
+        "title": "Friday's Walk",
+        "voice": "bf_emma",
+        "speed": 0.83,
+        "duration": 16,
+        "transcript": "Zoe lent me her jacket on Thursday. On Friday, the forecast said the rain would stop by lunchtime, so our teacher moved the walk to the afternoon. The rain did stop, but the path was still wet. We took the longer route because the short one was too slippery.",
+        "questions": [
+          {
+            "type": "Деталь",
+            "text": "Why did they take the longer route?",
+            "options": [
+              "The shorter path was slippery.",
+              "The teacher forgot the map.",
+              "It was still raining."
+            ],
+            "answer": 0,
+            "evidence": [
+              3
+            ],
+            "explanation": "Короткая тропа была слишком скользкой."
+          },
+          {
+            "type": "Деталь",
+            "text": "When did the teacher move the walk to?",
+            "options": [
+              "Friday afternoon.",
+              "Thursday evening.",
+              "Friday morning."
+            ],
+            "answer": 0,
+            "evidence": [
+              1
+            ],
+            "explanation": "Учитель перенёс прогулку на пятницу после обеда."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "rainy-picnic-story",
@@ -154,7 +877,10 @@ const lessons = [
               "The park was closed."
             ],
             "answer": 1,
-            "explanation": "Бен позвонил, потому что у него уже шёл дождь и была видна молния."
+            "explanation": "Бен позвонил, потому что у него уже шёл дождь и была видна молния.",
+            "evidence": [
+              4
+            ]
           },
           {
             "text": "What did Maya ask the group to do?",
@@ -164,7 +890,10 @@ const lessons = [
               "Bring their own umbrellas."
             ],
             "answer": 0,
-            "explanation": "Майя попросила дождаться сообщения, прежде чем выходить из дома."
+            "explanation": "Майя попросила дождаться сообщения, прежде чем выходить из дома.",
+            "evidence": [
+              5
+            ]
           }
         ],
         "duration": 31
@@ -181,7 +910,10 @@ const lessons = [
               "Its tables were already booked."
             ],
             "answer": 2,
-            "explanation": "В кафе ожидали школьную группу, поэтому свободных столиков на обед не было."
+            "explanation": "В кафе ожидали школьную группу, поэтому свободных столиков на обед не было.",
+            "evidence": [
+              3
+            ]
           },
           {
             "text": "What did Maya decide to move?",
@@ -191,7 +923,10 @@ const lessons = [
               "The chairs from the kitchen"
             ],
             "answer": 1,
-            "explanation": "Майя решила сдвинуть журнальный столик, чтобы освободить место на полу."
+            "explanation": "Майя решила сдвинуть журнальный столик, чтобы освободить место на полу.",
+            "evidence": [
+              6
+            ]
           }
         ],
         "duration": 31
@@ -208,7 +943,10 @@ const lessons = [
               "He dried it in Maya’s kitchen."
             ],
             "answer": 0,
-            "explanation": "Бен завернул плед в пластиковый пакет перед выходом."
+            "explanation": "Бен завернул плед в пластиковый пакет перед выходом.",
+            "evidence": [
+              2
+            ]
           },
           {
             "text": "What did they discover about the cakes?",
@@ -218,7 +956,11 @@ const lessons = [
               "The cakes had fallen out on the way."
             ],
             "answer": 1,
-            "explanation": "Промокла коробка, а сами пирожные остались сухими."
+            "explanation": "Промокла коробка, а сами пирожные остались сухими.",
+            "evidence": [
+              4,
+              5
+            ]
           }
         ],
         "duration": 31
@@ -235,7 +977,11 @@ const lessons = [
               "The message was in a chat he no longer used."
             ],
             "answer": 2,
-            "explanation": "Майя написала в старый чат, из которого Том ушёл после смены номера."
+            "explanation": "Майя написала в старый чат, из которого Том ушёл после смены номера.",
+            "evidence": [
+              2,
+              3
+            ]
           },
           {
             "text": "Where was Tom waiting?",
@@ -245,7 +991,10 @@ const lessons = [
               "At Maya’s front door"
             ],
             "answer": 0,
-            "explanation": "Том ждал под крышей у входа в парк."
+            "explanation": "Том ждал под крышей у входа в парк.",
+            "evidence": [
+              5
+            ]
           }
         ],
         "duration": 31
@@ -262,7 +1011,10 @@ const lessons = [
               "An extra blanket"
             ],
             "answer": 1,
-            "explanation": "Том принёс небольшую колонку, которую собирался использовать в парке."
+            "explanation": "Том принёс небольшую колонку, которую собирался использовать в парке.",
+            "evidence": [
+              1
+            ]
           },
           {
             "text": "What did they have to guess in the game?",
@@ -272,7 +1024,10 @@ const lessons = [
               "What year the song came out"
             ],
             "answer": 0,
-            "explanation": "Они угадывали, кто из друзей выбрал песню."
+            "explanation": "Они угадывали, кто из друзей выбрал песню.",
+            "evidence": [
+              5
+            ]
           }
         ],
         "duration": 31
@@ -289,7 +1044,11 @@ const lessons = [
               "They stayed inside and had tea."
             ],
             "answer": 2,
-            "explanation": "Когда дождь закончился, друзья остались дома, сделали чай и доели пирожные."
+            "explanation": "Когда дождь закончился, друзья остались дома, сделали чай и доели пирожные.",
+            "evidence": [
+              2,
+              3
+            ]
           },
           {
             "text": "Why did Maya create a new group chat?",
@@ -299,7 +1058,10 @@ const lessons = [
               "To share the weather forecast every week."
             ],
             "answer": 0,
-            "explanation": "Майя создала чат, чтобы в следующий раз приглашение получили все."
+            "explanation": "Майя создала чат, чтобы в следующий раз приглашение получили все.",
+            "evidence": [
+              6
+            ]
           }
         ],
         "duration": 34
@@ -312,8 +1074,8 @@ const lessons = [
     "level": "B1",
     "title": "A Different Route",
     "description": "Как найти удобную дорогу на работу",
-    "voice": "am_puck",
-    "speed": 0.84,
+    "voice": "am_adam",
+    "speed": 0.93,
     "parts": [
       {
         "audio": "bike-commute-story-1",
@@ -327,7 +1089,10 @@ const lessons = [
               "He was training for a race."
             ],
             "answer": 1,
-            "explanation": "Лео сел на велосипед после того, как пропустил автобус."
+            "explanation": "Лео сел на велосипед после того, как пропустил автобус.",
+            "evidence": [
+              1
+            ]
           },
           {
             "text": "Which part of the ride worried him?",
@@ -337,10 +1102,13 @@ const lessons = [
               "The entrance to his office"
             ],
             "answer": 0,
-            "explanation": "На загруженном мосту машины проезжали слишком близко."
+            "explanation": "На загруженном мосту машины проезжали слишком близко.",
+            "evidence": [
+              5
+            ]
           }
         ],
-        "duration": 31
+        "duration": 28
       },
       {
         "audio": "bike-commute-story-2",
@@ -354,7 +1122,11 @@ const lessons = [
               "Take the bicycle on the bus."
             ],
             "answer": 1,
-            "explanation": "Рейчел предложила маршрут вдоль реки, чтобы объехать загруженный мост."
+            "explanation": "Рейчел предложила маршрут вдоль реки, чтобы объехать загруженный мост.",
+            "evidence": [
+              2,
+              3
+            ]
           },
           {
             "text": "Why would Leo need to walk through the tunnel?",
@@ -364,10 +1136,13 @@ const lessons = [
               "Bikes were too loud inside."
             ],
             "answer": 0,
-            "explanation": "Дорожка в тоннеле была узкой, поэтому Рейчел посоветовала пройти пешком."
+            "explanation": "Дорожка в тоннеле была узкой, поэтому Рейчел посоветовала пройти пешком.",
+            "evidence": [
+              4
+            ]
           }
         ],
-        "duration": 31
+        "duration": 28
       },
       {
         "audio": "bike-commute-story-3",
@@ -381,7 +1156,10 @@ const lessons = [
               "It became too crowded."
             ],
             "answer": 1,
-            "explanation": "Дорожка у воды закончилась запертыми воротами."
+            "explanation": "Дорожка у воды закончилась запертыми воротами.",
+            "evidence": [
+              4
+            ]
           },
           {
             "text": "What helped confirm he was on the right path later?",
@@ -391,10 +1169,13 @@ const lessons = [
               "A café Rachel had marked"
             ],
             "answer": 2,
-            "explanation": "На нужной дорожке Лео увидел кафе, которое Рейчел отметила."
+            "explanation": "На нужной дорожке Лео увидел кафе, которое Рейчел отметила.",
+            "evidence": [
+              8
+            ]
           }
         ],
-        "duration": 31
+        "duration": 30
       },
       {
         "audio": "bike-commute-story-4",
@@ -408,7 +1189,10 @@ const lessons = [
               "Worried about being late"
             ],
             "answer": 0,
-            "explanation": "Хотя дорога заняла больше времени, Лео чувствовал себя спокойнее."
+            "explanation": "Хотя дорога заняла больше времени, Лео чувствовал себя спокойнее.",
+            "evidence": [
+              2
+            ]
           },
           {
             "text": "Why did Leo plan to take the bus on Wednesday?",
@@ -418,10 +1202,13 @@ const lessons = [
               "The river path was closed."
             ],
             "answer": 1,
-            "explanation": "На среду обещали сильный дождь, поэтому Лео выбрал автобус."
+            "explanation": "На среду обещали сильный дождь, поэтому Лео выбрал автобус.",
+            "evidence": [
+              3
+            ]
           }
         ],
-        "duration": 33
+        "duration": 29
       },
       {
         "audio": "bike-commute-story-5",
@@ -435,7 +1222,10 @@ const lessons = [
               "He held her bike steady."
             ],
             "answer": 2,
-            "explanation": "У Лео не было инструментов, но он придержал велосипед, пока девушка чинила цепь."
+            "explanation": "У Лео не было инструментов, но он придержал велосипед, пока девушка чинила цепь.",
+            "evidence": [
+              3
+            ]
           },
           {
             "text": "What did the cyclist show Leo?",
@@ -445,10 +1235,14 @@ const lessons = [
               "A different route through the tunnel"
             ],
             "answer": 1,
-            "explanation": "Девушка показала калитку у кафе, через которую можно срезать путь."
+            "explanation": "Девушка показала калитку у кафе, через которую можно срезать путь.",
+            "evidence": [
+              5,
+              6
+            ]
           }
         ],
-        "duration": 33
+        "duration": 30
       },
       {
         "audio": "bike-commute-story-6",
@@ -462,7 +1256,11 @@ const lessons = [
               "He wanted to avoid taking the bus entirely."
             ],
             "answer": 0,
-            "explanation": "Вдали от машин поездка была спокойнее и приятнее."
+            "explanation": "Вдали от машин поездка была спокойнее и приятнее.",
+            "evidence": [
+              2,
+              3
+            ]
           },
           {
             "text": "What did Leo give Rachel?",
@@ -472,13 +1270,17 @@ const lessons = [
               "An updated map"
             ],
             "answer": 2,
-            "explanation": "Лео отдал Рейчел обновлённую карту с коротким проходом."
+            "explanation": "Лео отдал Рейчел обновлённую карту с коротким проходом.",
+            "evidence": [
+              6
+            ]
           }
         ],
-        "duration": 32
+        "duration": 29
       }
     ],
-    "duration": 191
+    "duration": 175,
+    "audioVersion": 2
   },
   {
     "id": "community-garden-story",
@@ -500,7 +1302,10 @@ const lessons = [
               "Bags of vegetables"
             ],
             "answer": 0,
-            "explanation": "Раньше на пустыре оставляли старые коробки и сломанные стулья."
+            "explanation": "Раньше на пустыре оставляли старые коробки и сломанные стулья.",
+            "evidence": [
+              1
+            ]
           },
           {
             "text": "Why did Elena first visit the garden?",
@@ -510,7 +1315,11 @@ const lessons = [
               "To draw a plan for the site."
             ],
             "answer": 1,
-            "explanation": "Елене нужна была лопата для растения у себя во дворе."
+            "explanation": "Елене нужна была лопата для растения у себя во дворе.",
+            "evidence": [
+              5,
+              6
+            ]
           }
         ],
         "duration": 31
@@ -527,7 +1336,11 @@ const lessons = [
               "Marking a vegetable bed"
             ],
             "answer": 2,
-            "explanation": "Елена придержала верёвку, которой Луис размечал первую грядку."
+            "explanation": "Елена придержала верёвку, которой Луис размечал первую грядку.",
+            "evidence": [
+              1,
+              3
+            ]
           },
           {
             "text": "How long did Elena stay?",
@@ -537,7 +1350,10 @@ const lessons = [
               "Until the evening"
             ],
             "answer": 0,
-            "explanation": "Она собиралась уйти через десять минут, но осталась почти на час."
+            "explanation": "Она собиралась уйти через десять минут, но осталась почти на час.",
+            "evidence": [
+              5
+            ]
           }
         ],
         "duration": 32
@@ -554,7 +1370,10 @@ const lessons = [
               "She had lost the key to the garden."
             ],
             "answer": 1,
-            "explanation": "В ёмкости не осталось воды, а ближайший кран был в закрытом здании."
+            "explanation": "В ёмкости не осталось воды, а ближайший кран был в закрытом здании.",
+            "evidence": [
+              3
+            ]
           },
           {
             "text": "What did Sam bring?",
@@ -564,7 +1383,10 @@ const lessons = [
               "A key to the building"
             ],
             "answer": 0,
-            "explanation": "Сэм наполнил две большие бутылки дома и принёс их в сад."
+            "explanation": "Сэм наполнил две большие бутылки дома и принёс их в сад.",
+            "evidence": [
+              5
+            ]
           }
         ],
         "duration": 33
@@ -581,7 +1403,10 @@ const lessons = [
               "Beside a tall wall"
             ],
             "answer": 2,
-            "explanation": "Слабые растения стояли у высокой стены."
+            "explanation": "Слабые растения стояли у высокой стены.",
+            "evidence": [
+              3
+            ]
           },
           {
             "text": "What did the group try first?",
@@ -591,7 +1416,11 @@ const lessons = [
               "Buying different kinds of tomato plants."
             ],
             "answer": 1,
-            "explanation": "Они переставили две ёмкости подальше от стены, чтобы растения получали больше света."
+            "explanation": "Они переставили две ёмкости подальше от стены, чтобы растения получали больше света.",
+            "evidence": [
+              4,
+              5
+            ]
           }
         ],
         "duration": 33
@@ -608,7 +1437,10 @@ const lessons = [
               "He wanted to save some for next year."
             ],
             "answer": 0,
-            "explanation": "Помидоров было девять, а участников двенадцать. Нарезанные помидоры могли попробовать все."
+            "explanation": "Помидоров было девять, а участников двенадцать. Нарезанные помидоры могли попробовать все.",
+            "evidence": [
+              2
+            ]
           },
           {
             "text": "What did two neighbours talk about after the meeting?",
@@ -618,7 +1450,10 @@ const lessons = [
               "What they might plant next year"
             ],
             "answer": 2,
-            "explanation": "Они остались обсудить, что посадить в следующем году."
+            "explanation": "Они остались обсудить, что посадить в следующем году.",
+            "evidence": [
+              7
+            ]
           }
         ],
         "duration": 37
@@ -635,7 +1470,11 @@ const lessons = [
               "Learning to work alone outdoors."
             ],
             "answer": 0,
-            "explanation": "Для Елены важнее всего оказалось знакомство и общение с соседями."
+            "explanation": "Для Елены важнее всего оказалось знакомство и общение с соседями.",
+            "evidence": [
+              2,
+              6
+            ]
           },
           {
             "text": "What did the group decide to do in quieter months?",
@@ -645,7 +1484,10 @@ const lessons = [
               "Close the garden completely."
             ],
             "answer": 1,
-            "explanation": "Группа решила продолжать воскресные встречи даже в месяцы, когда мало работы с растениями."
+            "explanation": "Группа решила продолжать воскресные встречи даже в месяцы, когда мало работы с растениями.",
+            "evidence": [
+              3
+            ]
           }
         ],
         "duration": 35
@@ -654,264 +1496,12 @@ const lessons = [
     "duration": 200
   },
   {
-    "id": "blue-bag",
-    "level": "A1",
-    "title": "The Blue Bag",
-    "description": "Сообщение подруге",
-    "voice": "bf_emma",
-    "speed": 0.68,
-    "transcript": "Hi, Mia. Are you still at the gym? I left my blue bag by the big window. My bus ticket is in the front pocket. Can you bring the bag to the bus stop? The next bus leaves at five. I'll wait next to the green sign.",
-    "questions": [
-      {
-        "type": "Главная мысль",
-        "text": "What does the speaker need?",
-        "options": [
-          "A lift home",
-          "Her blue bag",
-          "A new ticket"
-        ],
-        "answer": 1,
-        "explanation": "Она просит принести синюю сумку, в которой лежит билет."
-      },
-      {
-        "type": "Деталь",
-        "text": "Where will the speaker wait?",
-        "options": [
-          "By the big window",
-          "At the gym door",
-          "Next to the green sign"
-        ],
-        "answer": 2,
-        "explanation": "Она будет ждать рядом с зелёной табличкой на остановке."
-      }
-    ],
-    "cover": "train",
-    "format": "message",
-    "duration": 18
-  },
-  {
-    "id": "cafe-order",
-    "level": "A1",
-    "title": "At the Café",
-    "description": "Заказ в кафе",
-    "voice": "am_adam",
-    "speed": 0.68,
-    "transcript": "Good morning. I'd like a cheese sandwich and a small tea, please. Is that carrot cake? It looks good, but no cake for me today. I'll sit by the door because my friend will meet me here. Can I pay by card, please?",
-    "questions": [
-      {
-        "type": "Главная мысль",
-        "text": "What is the speaker doing?",
-        "options": [
-          "Ordering food and a drink",
-          "Asking for directions",
-          "Buying something for a party"
-        ],
-        "answer": 0,
-        "explanation": "Посетитель заказывает еду и напиток в кафе."
-      },
-      {
-        "type": "Деталь",
-        "text": "What kind of sandwich does he order?",
-        "options": [
-          "Chicken",
-          "Cheese",
-          "Tomato"
-        ],
-        "answer": 1,
-        "explanation": "Он говорит «a cheese sandwich»."
-      }
-    ],
-    "cover": "market",
-    "format": "situation",
-    "duration": 18
-  },
-  {
-    "id": "music-class",
-    "level": "A1",
-    "title": "After Music Class",
-    "description": "Планы после занятия",
-    "voice": "bf_alice",
-    "speed": 0.68,
-    "transcript": "Hi, I'm Ella. My music class ends at four today. After class, I'll meet my brother outside the school. We're going to walk to the bookshop together. I want a notebook, and he wants a birthday card for our dad. Then we'll go home for dinner.",
-    "questions": [
-      {
-        "type": "Главная мысль",
-        "text": "What is Ella talking about?",
-        "options": [
-          "A new music teacher",
-          "Her plans after class",
-          "Her dad's dinner"
-        ],
-        "answer": 1,
-        "explanation": "Элла рассказывает, что будет делать после урока музыки."
-      },
-      {
-        "type": "Деталь",
-        "text": "What does Ella want to buy?",
-        "options": [
-          "A birthday card",
-          "A book",
-          "A notebook"
-        ],
-        "answer": 2,
-        "explanation": "Ей нужен блокнот. Открытку хочет купить её брат."
-      }
-    ],
-    "cover": "library",
-    "format": "message",
-    "duration": 20
-  },
-  {
-    "id": "quiet-table",
-    "level": "A2",
-    "title": "A Quieter Table",
-    "description": "Где готовить презентацию",
-    "voice": "bf_lily",
-    "speed": 0.84,
-    "transcript": "Lena and I planned to work on our presentation at the café, but a group was playing live music there. We could barely hear each other. First, we bought two coffees to take away. Then we went to the library across the street and found a table upstairs. We finished the slides before the library closed.",
-    "questions": [
-      {
-        "type": "Причина",
-        "text": "Why did they leave the café?",
-        "options": [
-          "It was too loud to work.",
-          "It had already closed.",
-          "Their order took too long."
-        ],
-        "answer": 0,
-        "explanation": "Из-за живой музыки им было трудно слышать друг друга."
-      },
-      {
-        "type": "Последовательность",
-        "text": "What did they do before going to the library?",
-        "options": [
-          "They finished their slides.",
-          "They bought two coffees.",
-          "They called a friend."
-        ],
-        "answer": 1,
-        "explanation": "Сначала они взяли кофе с собой, затем перешли в библиотеку."
-      }
-    ],
-    "cover": "library",
-    "format": "situation",
-    "duration": 18
-  },
-  {
-    "id": "film-change",
-    "level": "A2",
-    "title": "A Change of Screen",
-    "description": "Объявление в кинотеатре",
-    "voice": "am_adam",
-    "speed": 0.84,
-    "transcript": "Hello, everyone. If you have tickets for the six fifteen film, please go to screen three instead of screen one. The projector in screen one has stopped working. The film will now start at six thirty, so you have time to get a drink. You can use your original ticket at the new entrance.",
-    "questions": [
-      {
-        "type": "Главная мысль",
-        "text": "What is the announcement mainly about?",
-        "options": [
-          "Buying cinema tickets online",
-          "A new film coming next week",
-          "A change to where and when a film starts"
-        ],
-        "answer": 2,
-        "explanation": "Объявление меняет и зал, и время начала сеанса."
-      },
-      {
-        "type": "Деталь",
-        "text": "What should people do with their tickets?",
-        "options": [
-          "Use the same tickets at screen three.",
-          "Get new tickets at the desk.",
-          "Leave them at screen one."
-        ],
-        "answer": 0,
-        "explanation": "Оригинальный билет действует у нового входа."
-      }
-    ],
-    "cover": "library",
-    "format": "announcement",
-    "duration": 18
-  },
-  {
-    "id": "borrow-jacket",
-    "level": "A2",
-    "title": "Could I Borrow It?",
-    "description": "Договорённость о куртке",
-    "voice": "bf_emma",
-    "speed": 0.84,
-    "transcript": "Hi, Zoe. Could I borrow your waterproof jacket for the school walk on Friday? I was going to buy one, but the shop didn't have my size. I can pick it up after class on Thursday and bring it back on Saturday morning. If you need it yourself, just message me tonight and I'll ask Liv instead.",
-    "questions": [
-      {
-        "type": "Причина",
-        "text": "Why does the speaker want to borrow a jacket?",
-        "options": [
-          "She left hers on a bus.",
-          "The shop did not have her size.",
-          "She needs a different colour."
-        ],
-        "answer": 1,
-        "explanation": "В магазине не было куртки её размера."
-      },
-      {
-        "type": "Деталь",
-        "text": "When does she plan to return the jacket?",
-        "options": [
-          "Thursday after class",
-          "Friday evening",
-          "Saturday morning"
-        ],
-        "answer": 2,
-        "explanation": "Она обещает вернуть куртку в субботу утром."
-      }
-    ],
-    "cover": "train",
-    "format": "message",
-    "duration": 18
-  },
-  {
-    "id": "swap-shift",
-    "level": "A2",
-    "title": "The Early Shift",
-    "description": "Сообщение о сменах",
-    "voice": "bf_alice",
-    "speed": 0.84,
-    "transcript": "Hey, Alex. Thanks for offering to swap shifts with me this Sunday. I spoke to our manager this morning and she said it was fine. You'll open the shop at nine, and I'll come in at one to close. Please take the spare key from the envelope at the desk on Saturday. The main key is with me.",
-    "questions": [
-      {
-        "type": "Главная мысль",
-        "text": "What is the speaker confirming?",
-        "options": [
-          "A change in the shop's opening hours",
-          "An appointment with the manager",
-          "An exchange of work shifts"
-        ],
-        "answer": 2,
-        "explanation": "Управляющая согласилась, что коллеги поменяются сменами."
-      },
-      {
-        "type": "Деталь",
-        "text": "Where can Alex find the spare key?",
-        "options": [
-          "In an envelope at the desk",
-          "At the main entrance",
-          "In the speaker's bag"
-        ],
-        "answer": 0,
-        "explanation": "Запасной ключ лежит в конверте на стойке."
-      }
-    ],
-    "cover": "market",
-    "format": "message",
-    "duration": 17
-  },
-  {
     "id": "repair-cafe-visit",
     "level": "B1",
     "title": "A Visit to the Repair Café",
     "description": "Как починка лампы превратилась в совместное дело",
     "voice": "bf_lily",
-    "speed": 0.92,
+    "speed": 0.93,
     "parts": [
       {
         "audio": "repair-cafe-visit-1",
@@ -926,7 +1516,12 @@ const lessons = [
               "She wants to give it to Imani."
             ],
             "answer": 1,
-            "explanation": "Нора приносит неработающую лампу, которую хочет починить."
+            "explanation": "Нора приносит неработающую лампу, которую хочет починить.",
+            "evidence": [
+              1,
+              2,
+              3
+            ]
           },
           {
             "type": "Деталь",
@@ -937,10 +1532,14 @@ const lessons = [
               "She works at the library."
             ],
             "answer": 0,
-            "explanation": "У Имани нет сломанной вещи, но ей хочется научиться ремонтировать."
+            "explanation": "У Имани нет сломанной вещи, но ей хочется научиться ремонтировать.",
+            "evidence": [
+              5,
+              6
+            ]
           }
         ],
-        "duration": 31
+        "duration": 23
       },
       {
         "audio": "repair-cafe-visit-2",
@@ -955,7 +1554,10 @@ const lessons = [
               "Take the lamp away and fix it"
             ],
             "answer": 2,
-            "explanation": "Нора ожидала, что лампу заберут и вернут уже починенной."
+            "explanation": "Нора ожидала, что лампу заберут и вернут уже починенной.",
+            "evidence": [
+              2
+            ]
           },
           {
             "type": "Деталь",
@@ -966,10 +1568,13 @@ const lessons = [
               "The light had always been too bright."
             ],
             "answer": 0,
-            "explanation": "Иногда лампа загоралась, если пошевелить провод."
+            "explanation": "Иногда лампа загоралась, если пошевелить провод.",
+            "evidence": [
+              4
+            ]
           }
         ],
-        "duration": 31
+        "duration": 22
       },
       {
         "audio": "repair-cafe-visit-3",
@@ -984,7 +1589,11 @@ const lessons = [
               "Nora had lost the lamp's plug."
             ],
             "answer": 1,
-            "explanation": "В коробке не оказалось подходящей запчасти."
+            "explanation": "В коробке не оказалось подходящей запчасти.",
+            "evidence": [
+              1,
+              2
+            ]
           },
           {
             "type": "Последовательность",
@@ -995,10 +1604,14 @@ const lessons = [
               "She booked another repair session."
             ],
             "answer": 0,
-            "explanation": "Имани позвонила в магазин, чтобы узнать, есть ли нужная деталь."
+            "explanation": "Имани позвонила в магазин, чтобы узнать, есть ли нужная деталь.",
+            "evidence": [
+              5,
+              6
+            ]
           }
         ],
-        "duration": 31
+        "duration": 22
       },
       {
         "audio": "repair-cafe-visit-4",
@@ -1013,7 +1626,10 @@ const lessons = [
               "Send the part to the library"
             ],
             "answer": 1,
-            "explanation": "Она попросила отложить деталь до четырёх часов."
+            "explanation": "Она попросила отложить деталь до четырёх часов.",
+            "evidence": [
+              0
+            ]
           },
           {
             "type": "Причина",
@@ -1024,10 +1640,13 @@ const lessons = [
               "He needed to collect his bike nearby."
             ],
             "answer": 2,
-            "explanation": "Его велосипед находился в соседнем магазине."
+            "explanation": "Его велосипед находился в соседнем магазине.",
+            "evidence": [
+              4
+            ]
           }
         ],
-        "duration": 31
+        "duration": 23
       },
       {
         "audio": "repair-cafe-visit-5",
@@ -1042,7 +1661,10 @@ const lessons = [
               "She had remembered the price of the lamp."
             ],
             "answer": 0,
-            "explanation": "Нора удивилась, что её наблюдения помогли найти причину."
+            "explanation": "Нора удивилась, что её наблюдения помогли найти причину.",
+            "evidence": [
+              3
+            ]
           },
           {
             "type": "Деталь",
@@ -1053,10 +1675,13 @@ const lessons = [
               "She took their radio to the shop."
             ],
             "answer": 1,
-            "explanation": "Имани нашла инструкции на библиотечном компьютере."
+            "explanation": "Имани нашла инструкции на библиотечном компьютере.",
+            "evidence": [
+              4
+            ]
           }
         ],
-        "duration": 31
+        "duration": 23
       },
       {
         "audio": "repair-cafe-visit-6",
@@ -1071,7 +1696,12 @@ const lessons = [
               "There are useful jobs even for people who can't repair things."
             ],
             "answer": 2,
-            "explanation": "Нора видит, что помогать можно и без навыка ремонта."
+            "explanation": "Нора видит, что помогать можно и без навыка ремонта.",
+            "evidence": [
+              1,
+              3,
+              4
+            ]
           },
           {
             "type": "Деталь",
@@ -1082,14 +1712,19 @@ const lessons = [
               "Buying spare parts for the café"
             ],
             "answer": 0,
-            "explanation": "Она записывается встречать посетителей и отмечать, что они принесли."
+            "explanation": "Она записывается встречать посетителей и отмечать, что они принесли.",
+            "evidence": [
+              1,
+              2
+            ]
           }
         ],
-        "duration": 31
+        "duration": 23
       }
     ],
     "cover": "library",
     "format": "story",
-    "duration": 186
+    "duration": 137,
+    "audioVersion": 2
   }
 ];

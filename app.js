@@ -144,7 +144,7 @@ function overviewMarkup() {
       <button type="button" data-action="open-questions">${icon('edit')}<span><strong>Вопросы к записи</strong><small>Ответы можно менять до проверки</small></span>${icon('chevron')}</button>
       <div>${icon('book')}<span><strong>Разбор и транскрипт</strong><small>Откроются после проверки</small></span></div>
     </div>
-    <button class="primary overview-cta" type="button" data-action="practice">Практика ${icon('arrow')}</button>
+    <button class="primary overview-cta" type="button" data-action="practice" lang="en">Practice ${icon('arrow')}</button>
   </section>`;
 }
 
